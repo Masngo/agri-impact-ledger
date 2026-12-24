@@ -18,6 +18,8 @@ def main():
         csv_path = Path(args.data_csv)
         df = pd.read_csv(csv_path)
         observed = set(df["source_type"].dropna().astype(str).unique()) if "source_type" in df.columns else set()
+        if args.require_verified_labels and ("source_type" not in df.columns or df["source_type"].isna().any()):
+            raise ValueError("Blocked: every row needs a source_type label")
         if args.require_verified_labels and (observed - VERIFIED):
             raise ValueError(f"Blocked unverified source_type rows: {sorted(observed - VERIFIED)}")
         mode = "external_csv"
