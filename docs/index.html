@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFI Global v2.0 — Agriculture For Impact (194 Countries)</title>
+  <style>
+    :root {
+      --bg: #0b1912;
+      --surface: rgba(255, 255, 255, 0.93);
+      --surface-solid: #ffffff;
+      --surface-soft: #eef6f0;
+      --ink: #0f2419;
+      --muted: #4b6355;
+      --border: #cde0d3;
+      --emerald: #0f766e;
+      --emerald-2: #15803d;
+      --amber: #d97706;
+      --sky: #0284c7;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(6, 30, 18, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    body {
+      /* Layered SVG agricultural crops background + rich photo fallback gradient */
+      background:
+        linear-gradient(135deg, rgba(6, 40, 26, 0.82) 0%, rgba(15, 76, 58, 0.72) 50%, rgba(3, 55, 84, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat,
+        radial-gradient(circle at top left, #15803d 0%, #064e3b 60%, #0f172a 100%);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Scrollable Country Sidebar */
+    .sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      background: rgba(8, 30, 20, 0.90);
+      backdrop-filter: blur(12px);
+      color: #ecfdf5;
+      border-right: 1px solid rgba(167, 243, 208, 0.22);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+    .sidebar-head {
+      padding: 18px 16px 12px;
+      border-bottom: 1px solid rgba(167, 243, 208, 0.16);
+    }
+    .sidebar-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .count-pill {
+      background: #10b981;
+      color: #052e16;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .side-search {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .side-search::placeholder { color: #a7f3d0; opacity: 0.75; }
+    .side-tiers {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tier-btn {
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d1fae5;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tier-btn.active {
+      background: #10b981;
+      color: #052e16;
+      border-color: #10b981;
+    }
+    .country-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px 18px;
+    }
+    .country-list::-webkit-scrollbar { width: 8px; }
+    .country-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+    .country-list::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.45); border-radius: 999px; }
+    .country-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #ecfdf5;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .country-item:hover { background: rgba(255,255,255,0.08); }
+    .country-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.28), rgba(2, 132, 199, 0.22));
+      border-color: #34d399;
+    }
+    .c-name { font-weight: 600; font-size: 0.87rem; }
+    .c-sub { font-size: 0.72rem; color: #a7f3d0; opacity: 0.85; }
+    .c-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      color: #d1fae5;
+      flex-shrink: 0;
+    }
+    .c-badge.verified { background: #38bdf8; color: #082f49; }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      padding: 22px 24px 48px;
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+    .hero {
+      background: rgba(6, 78, 59, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+    .hero p { margin: 5px 0 0; color: #d1fae5; font-size: 0.92rem; }
+    .hero-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.offline { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .clock { font-variant-numeric: tabular-nums; font-size: 0.88rem; opacity: 0.95; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--emerald-2);
+    }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi.sky { border-top-color: var(--sky); }
+    .kpi .label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 1.5rem; font-weight: 800; margin-top: 5px; }
+    .kpi .sub { font-size: 0.83rem; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 19px 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge.verified { background: #dbeafe; color: #1d4ed8; }
+    .badge.baseline { background: #f1f5f9; color: #475569; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .meta-box { background: var(--surface-soft); padding: 10px 12px; border-radius: 12px; }
+    .meta-box strong { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .chip { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+
+    .action-btn {
+      background: var(--emerald-2);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn.secondary { background: #0f2419; }
+    .action-btn.sky { background: var(--sky); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 600; }
+    .form-grid input {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #bfd3c6;
+      font-size: 0.9rem;
+    }
+    .progress-wrap { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; margin-top: 7px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #f59e0b, #15803d); transition: width 0.35s ease; }
+
+    .chain-list { display: flex; flex-direction: column; gap: 9px; max-height: 250px; overflow-y: auto; }
+    .block {
+      border: 1px solid var(--border);
+      background: #f9fcfa;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
+    }
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; color: #0369a1; word-break: break-all; margin-top: 3px; }
+    .copy-btn {
+      margin-top: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    svg { width: 100%; height: 205px; display: block; }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: 300px; position: relative; border-right: none; border-bottom: 1px solid rgba(167,243,208,0.25); }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>
+        <span>All Countries</span>
+        <span class="count-pill" id="countPill">194</span>
+      </h2>
+      <input id="searchInput" class="side-search" type="search" placeholder="Search country, ISO, currency..." />
+      <div class="side-tiers" id="tierPills"></div>
+    </div>
+    <div class="country-list" id="countryList"></div>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div>
+        <h1>AFI Global v2.0 — Agriculture For Impact</h1>
+        <p>All 194 Nations &bull; Tiered Rollout (ZW &rarr; SADC &rarr; Africa &rarr; Global) &bull; NASA POWER Telemetry &bull; SHA-256 Ledger</p>
+      </div>
+      <div class="hero-controls">
+        <span id="clock" class="clock"></span>
+        <button id="netBtn" class="pill-btn" type="button">Online Mode</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="label">Active Territory</div>
+        <div class="val" id="activeCountryName">Zimbabwe (ZW)</div>
+        <div class="sub" id="activeTierSub">Tier: HOME &bull; USD &bull; hectare</div>
+      </div>
+      <div class="kpi amber">
+        <div class="label">Mbare Plot A Telemetry</div>
+        <div class="val" id="riskStatus">Drought Watch</div>
+        <div class="sub" id="riskDetail">8.75 mm rain &bull; 25.24&deg;C &bull; NDVI 0.38</div>
+      </div>
+      <div class="kpi sky">
+        <div class="label">Credit Score</div>
+        <div class="val" id="scoreVal">525 / 1000</div>
+        <div class="sub" id="gradeVal">Grade C &bull; 1 block &bull; 1,800 kg</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>
+          <span id="packHeading">Zimbabwe Country Pack</span>
+          <span id="packBadge" class="badge verified">Verified Local Pack</span>
+        </h2>
+        <div id="countryDetails"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>14-Day Rainfall &amp; Temp</span>
+          <button id="toggleWeatherBtn" class="action-btn sky" type="button">Simulate Optimal Rain</button>
+        </h2>
+        <svg id="chart" viewBox="0 0 560 205" role="img" aria-label="14-day rainfall chart"></svg>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <form id="harvestForm" class="card">
+        <h2>Log Verified Harvest (Web Crypto SHA-256)</h2>
+        <div class="form-grid">
+          <label>Crop <input id="cropInput" value="maize" required /></label>
+          <label>Area (<span id="unitLabel">hectare</span>) <input id="areaInput" type="number" step="0.1" value="1.5" required /></label>
+          <label>Harvest (kg) <input id="harvestInput" type="number" value="1800" required /></label>
+          <label>Fertilizer (kg) <input id="fertInput" type="number" value="50" required /></label>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="action-btn secondary" type="submit">Append Chained Block</button>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+            <span>Credit Score Progress</span>
+            <span id="scorePct">53%</span>
+          </div>
+          <div class="progress-wrap"><div id="scoreBar" class="progress-bar" style="width:53%;"></div></div>
+        </div>
+      </form>
+
+      <section class="card">
+        <h2>Immutable Ledger Chain</h2>
+        <div id="chainList" class="chain-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const PACKS = [{"code": "ZW", "country": "Zimbabwe", "tier": "home", "verified": true, "currency": "USD", "unit": "hectare", "crops": ["maize", "tobacco", "soybeans"], "markets": ["Mbare Musika", "GMB"], "dataLaw": "Cyber & Data Protection Act [12:07]"}, {"code": "ZM", "country": "Zambia", "tier": "sadc", "verified": true, "currency": "ZMW", "unit": "hectare", "crops": ["maize", "soybeans", "cassava"], "markets": ["Soweto Market", "FRA"], "dataLaw": "Data Protection Act No. 3 of 2021"}, {"code": "MW", "country": "Malawi", "tier": "sadc", "verified": true, "currency": "MWK", "unit": "hectare", "crops": ["maize", "groundnuts", "soybeans"], "markets": ["Limbe Market", "ADMARC"], "dataLaw": "Data Protection Act 2024"}, {"code": "ZA", "country": "South Africa", "tier": "sadc", "verified": true, "currency": "ZAR", "unit": "hectare", "crops": ["maize", "soybeans", "wheat"], "markets": ["Joburg Market", "SAFEX"], "dataLaw": "POPIA (Act 4 of 2013)"}, {"code": "MZ", "country": "Mozambique", "tier": "sadc", "verified": true, "currency": "MZN", "unit": "hectare", "crops": ["maize", "cassava", "rice"], "markets": ["Zimpeto", "BMM"], "dataLaw": "Lei n. 3/2017"}, {"code": "AO", "country": "Angola", "tier": "sadc", "verified": false, "currency": "AOA", "unit": "hectare", "crops": ["cassava", "maize", "beans"], "markets": ["Regional Wholesale Markets"], "dataLaw": "Data Protection Law 22/11"}, {"code": "BW", "country": "Botswana", "tier": "sadc", "verified": false, "currency": "BWP", "unit": "hectare", "crops": ["sorghum", "millet", "cowpeas"], "markets": ["BAMB"], "dataLaw": "Data Protection Act 2018"}, {"code": "KM", "country": "Comoros", "tier": "sadc", "verified": false, "currency": "KMF", "unit": "hectare", "crops": ["vanilla", "cloves", "cassava"], "markets": ["Local Markets"], "dataLaw": "Baseline"}, {"code": "CD", "country": "DR Congo", "tier": "sadc", "verified": false, "currency": "CDF", "unit": "hectare", "crops": ["cassava", "maize", "plantains"], "markets": ["Local Markets"], "dataLaw": "Baseline"}, {"code": "SZ", "country": "Eswatini", "tier": "sadc", "verified": false, "currency": "SZL", "unit": "hectare", "crops": ["sugarcane", "maize", "citrus"], "markets": ["NMC"], "dataLaw": "Data Protection Act 2022"}, {"code": "LS", "country": "Lesotho", "tier": "sadc", "verified": false, "currency": "LSL", "unit": "hectare", "crops": ["maize", "sorghum", "wheat"], "markets": ["Local Markets"], "dataLaw": "Data Protection Act 2011"}, {"code": "MG", "country": "Madagascar", "tier": "sadc", "verified": false, "currency": "MGA", "unit": "hectare", "crops": ["rice", "vanilla", "cassava"], "markets": ["Local Markets"], "dataLaw": "Law 2014-038"}, {"code": "MU", "country": "Mauritius", "tier": "sadc", "verified": false, "currency": "MUR", "unit": "hectare", "crops": ["sugarcane", "tea", "vegetables"], "markets": ["AMA"], "dataLaw": "Data Protection Act 2017"}, {"code": "NA", "country": "Namibia", "tier": "sadc", "verified": false, "currency": "NAD", "unit": "hectare", "crops": ["pearl millet", "maize", "sorghum"], "markets": ["AMTA"], "dataLaw": "Baseline"}, {"code": "SC", "country": "Seychelles", "tier": "sadc", "verified": false, "currency": "SCR", "unit": "hectare", "crops": ["cinnamon", "copra", "vegetables"], "markets": ["Local Markets"], "dataLaw": "Data Protection Act 2023"}, {"code": "TZ", "country": "Tanzania", "tier": "sadc", "verified": false, "currency": "TZS", "unit": "hectare", "crops": ["maize", "rice", "cashew"], "markets": ["Kariakoo", "NFRA"], "dataLaw": "Personal Data Protection Act 2022"}, {"code": "KE", "country": "Kenya", "tier": "africa", "verified": true, "currency": "KES", "unit": "acre", "crops": ["maize", "tea", "coffee"], "markets": ["Wakulima", "NCPB"], "dataLaw": "Data Protection Act 2019"}, {"code": "NG", "country": "Nigeria", "tier": "africa", "verified": false, "currency": "NGN", "unit": "hectare", "crops": ["cassava", "maize", "rice"], "markets": ["Mile 12", "AFEX"], "dataLaw": "Nigeria Data Protection Act 2023"}, {"code": "GH", "country": "Ghana", "tier": "africa", "verified": false, "currency": "GHS", "unit": "hectare", "crops": ["cocoa", "cassava", "maize"], "markets": ["GCX"], "dataLaw": "Data Protection Act 2012"}, {"code": "ET", "country": "Ethiopia", "tier": "africa", "verified": false, "currency": "ETB", "unit": "hectare", "crops": ["teff", "wheat", "coffee"], "markets": ["ECX"], "dataLaw": "Personal Data Protection Proclamation"}, {"code": "IN", "country": "India", "tier": "global", "verified": true, "currency": "INR", "unit": "acre", "crops": ["wheat", "rice", "pulses"], "markets": ["e-NAM", "APMC"], "dataLaw": "DPDP Act 2023"}, {"code": "BR", "country": "Brazil", "tier": "global", "verified": false, "currency": "BRL", "unit": "hectare", "crops": ["soybeans", "maize", "coffee"], "markets": ["CEASA", "B3"], "dataLaw": "LGPD"}, {"code": "US", "country": "United States", "tier": "global", "verified": false, "currency": "USD", "unit": "acre", "crops": ["corn", "soybeans", "wheat"], "markets": ["CME Group", "USDA"], "dataLaw": "State Privacy Baseline"}, {"code": "DZ", "country": "Algeria", "tier": "africa", "verified": false, "currency": "DZD", "unit": "hectare", "crops": ["wheat", "barley", "olives"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BJ", "country": "Benin", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["cotton", "maize", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BF", "country": "Burkina Faso", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["sorghum", "millet", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BI", "country": "Burundi", "tier": "africa", "verified": false, "currency": "BIF", "unit": "hectare", "crops": ["beans", "bananas", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CV", "country": "Cabo Verde", "tier": "africa", "verified": false, "currency": "CVE", "unit": "hectare", "crops": ["maize", "beans", "sugarcane"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CM", "country": "Cameroon", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["cocoa", "cassava", "plantains"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CF", "country": "Central African Republic", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["cassava", "yams", "millet"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TD", "country": "Chad", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["sorghum", "millet", "peanuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CG", "country": "Congo", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["cassava", "sugarcane", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CI", "country": "Côte d'Ivoire", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["cocoa", "cashew", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "DJ", "country": "Djibouti", "tier": "africa", "verified": false, "currency": "DJF", "unit": "hectare", "crops": ["dates", "vegetables", "livestock"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "EG", "country": "Egypt", "tier": "africa", "verified": false, "currency": "EGP", "unit": "hectare", "crops": ["wheat", "rice", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GQ", "country": "Equatorial Guinea", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["cocoa", "coffee", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ER", "country": "Eritrea", "tier": "africa", "verified": false, "currency": "ERN", "unit": "hectare", "crops": ["sorghum", "barley", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GA", "country": "Gabon", "tier": "africa", "verified": false, "currency": "XAF", "unit": "hectare", "crops": ["cassava", "plantains", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GM", "country": "Gambia", "tier": "africa", "verified": false, "currency": "GMD", "unit": "hectare", "crops": ["peanuts", "rice", "millet"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GN", "country": "Guinea", "tier": "africa", "verified": false, "currency": "GNF", "unit": "hectare", "crops": ["rice", "cassava", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GW", "country": "Guinea-Bissau", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["cashew", "rice", "peanuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LR", "country": "Liberia", "tier": "africa", "verified": false, "currency": "LRD", "unit": "hectare", "crops": ["rubber", "rice", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LY", "country": "Libya", "tier": "africa", "verified": false, "currency": "LYD", "unit": "hectare", "crops": ["wheat", "barley", "olives"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ML", "country": "Mali", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["cotton", "millet", "sorghum"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MR", "country": "Mauritania", "tier": "africa", "verified": false, "currency": "MRU", "unit": "hectare", "crops": ["dates", "millet", "sorghum"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MA", "country": "Morocco", "tier": "africa", "verified": false, "currency": "MAD", "unit": "hectare", "crops": ["wheat", "olives", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NE", "country": "Niger", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["millet", "sorghum", "cowpeas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "RW", "country": "Rwanda", "tier": "africa", "verified": false, "currency": "RWF", "unit": "hectare", "crops": ["tea", "coffee", "beans"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ST", "country": "São Tomé and Príncipe", "tier": "africa", "verified": false, "currency": "STN", "unit": "hectare", "crops": ["cocoa", "coconuts", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SN", "country": "Senegal", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["peanuts", "millet", "rice"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SL", "country": "Sierra Leone", "tier": "africa", "verified": false, "currency": "SLE", "unit": "hectare", "crops": ["rice", "cassava", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SO", "country": "Somalia", "tier": "africa", "verified": false, "currency": "SOS", "unit": "hectare", "crops": ["sorghum", "maize", "sesame"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SS", "country": "South Sudan", "tier": "africa", "verified": false, "currency": "SSP", "unit": "hectare", "crops": ["sorghum", "maize", "sesame"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SD", "country": "Sudan", "tier": "africa", "verified": false, "currency": "SDG", "unit": "hectare", "crops": ["sorghum", "millet", "sesame"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TG", "country": "Togo", "tier": "africa", "verified": false, "currency": "XOF", "unit": "hectare", "crops": ["cocoa", "coffee", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TN", "country": "Tunisia", "tier": "africa", "verified": false, "currency": "TND", "unit": "hectare", "crops": ["olives", "wheat", "dates"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "UG", "country": "Uganda", "tier": "africa", "verified": false, "currency": "UGX", "unit": "hectare", "crops": ["coffee", "bananas", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AF", "country": "Afghanistan", "tier": "global", "verified": false, "currency": "AFN", "unit": "hectare", "crops": ["wheat", "fruits", "nuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AL", "country": "Albania", "tier": "global", "verified": false, "currency": "ALL", "unit": "hectare", "crops": ["wheat", "maize", "olives"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AD", "country": "Andorra", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["tobacco", "hay", "vegetables"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AG", "country": "Antigua and Barbuda", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["sugarcane", "cotton", "fruits"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AR", "country": "Argentina", "tier": "global", "verified": false, "currency": "ARS", "unit": "hectare", "crops": ["soybeans", "corn", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AM", "country": "Armenia", "tier": "global", "verified": false, "currency": "AMD", "unit": "hectare", "crops": ["wheat", "barley", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AU", "country": "Australia", "tier": "global", "verified": false, "currency": "AUD", "unit": "hectare", "crops": ["wheat", "barley", "canola"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AT", "country": "Austria", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "sugar beet"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AZ", "country": "Azerbaijan", "tier": "global", "verified": false, "currency": "AZN", "unit": "hectare", "crops": ["wheat", "cotton", "hazelnuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BS", "country": "Bahamas", "tier": "global", "verified": false, "currency": "BSD", "unit": "hectare", "crops": ["citrus", "vegetables", "poultry"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BH", "country": "Bahrain", "tier": "global", "verified": false, "currency": "BHD", "unit": "hectare", "crops": ["dates", "vegetables", "dairy"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BD", "country": "Bangladesh", "tier": "global", "verified": false, "currency": "BDT", "unit": "hectare", "crops": ["rice", "jute", "tea"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BB", "country": "Barbados", "tier": "global", "verified": false, "currency": "BBD", "unit": "hectare", "crops": ["sugarcane", "vegetables", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BY", "country": "Belarus", "tier": "global", "verified": false, "currency": "BYN", "unit": "hectare", "crops": ["potatoes", "wheat", "barley"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BE", "country": "Belgium", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "potatoes", "sugar beet"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BZ", "country": "Belize", "tier": "global", "verified": false, "currency": "BZD", "unit": "hectare", "crops": ["sugarcane", "citrus", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BT", "country": "Bhutan", "tier": "global", "verified": false, "currency": "BTN", "unit": "hectare", "crops": ["rice", "maize", "apples"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BO", "country": "Bolivia", "tier": "global", "verified": false, "currency": "BOB", "unit": "hectare", "crops": ["soybeans", "quinoa", "corn"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BA", "country": "Bosnia and Herzegovina", "tier": "global", "verified": false, "currency": "BAM", "unit": "hectare", "crops": ["corn", "wheat", "plums"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BN", "country": "Brunei", "tier": "global", "verified": false, "currency": "BND", "unit": "hectare", "crops": ["rice", "vegetables", "fruits"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "BG", "country": "Bulgaria", "tier": "global", "verified": false, "currency": "BGN", "unit": "hectare", "crops": ["wheat", "sunflower", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KH", "country": "Cambodia", "tier": "global", "verified": false, "currency": "KHR", "unit": "hectare", "crops": ["rice", "cassava", "rubber"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CA", "country": "Canada", "tier": "global", "verified": false, "currency": "CAD", "unit": "hectare", "crops": ["wheat", "canola", "soybeans"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CL", "country": "Chile", "tier": "global", "verified": false, "currency": "CLP", "unit": "hectare", "crops": ["grapes", "apples", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CN", "country": "China", "tier": "global", "verified": false, "currency": "CNY", "unit": "hectare", "crops": ["rice", "wheat", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CO", "country": "Colombia", "tier": "global", "verified": false, "currency": "COP", "unit": "hectare", "crops": ["coffee", "bananas", "sugarcane"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CR", "country": "Costa Rica", "tier": "global", "verified": false, "currency": "CRC", "unit": "hectare", "crops": ["coffee", "bananas", "pineapple"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "HR", "country": "Croatia", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["maize", "wheat", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CU", "country": "Cuba", "tier": "global", "verified": false, "currency": "CUP", "unit": "hectare", "crops": ["sugarcane", "tobacco", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CY", "country": "Cyprus", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["citrus", "potatoes", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CZ", "country": "Czechia", "tier": "global", "verified": false, "currency": "CZK", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "DK", "country": "Denmark", "tier": "global", "verified": false, "currency": "DKK", "unit": "hectare", "crops": ["barley", "wheat", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "DM", "country": "Dominica", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["bananas", "citrus", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "DO", "country": "Dominican Republic", "tier": "global", "verified": false, "currency": "DOP", "unit": "hectare", "crops": ["sugarcane", "coffee", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "EC", "country": "Ecuador", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["bananas", "cocoa", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SV", "country": "El Salvador", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["coffee", "sugarcane", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "EE", "country": "Estonia", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "FJ", "country": "Fiji", "tier": "global", "verified": false, "currency": "FJD", "unit": "hectare", "crops": ["sugarcane", "coconuts", "ginger"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "FI", "country": "Finland", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["barley", "oats", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "FR", "country": "France", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "grapes", "barley"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GE", "country": "Georgia", "tier": "global", "verified": false, "currency": "GEL", "unit": "hectare", "crops": ["grapes", "citrus", "hazelnuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "DE", "country": "Germany", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "potatoes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GR", "country": "Greece", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["olives", "cotton", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GD", "country": "Grenada", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["nutmeg", "cocoa", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GT", "country": "Guatemala", "tier": "global", "verified": false, "currency": "GTQ", "unit": "hectare", "crops": ["coffee", "sugar", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GY", "country": "Guyana", "tier": "global", "verified": false, "currency": "GYD", "unit": "hectare", "crops": ["rice", "sugarcane", "coconuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "HT", "country": "Haiti", "tier": "global", "verified": false, "currency": "HTG", "unit": "hectare", "crops": ["coffee", "mangoes", "sugarcane"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "HN", "country": "Honduras", "tier": "global", "verified": false, "currency": "HNL", "unit": "hectare", "crops": ["coffee", "bananas", "palm oil"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "HU", "country": "Hungary", "tier": "global", "verified": false, "currency": "HUF", "unit": "hectare", "crops": ["maize", "wheat", "sunflower"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IS", "country": "Iceland", "tier": "global", "verified": false, "currency": "ISK", "unit": "hectare", "crops": ["potatoes", "hay", "greenhouse veg"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ID", "country": "Indonesia", "tier": "global", "verified": false, "currency": "IDR", "unit": "hectare", "crops": ["palm oil", "rice", "rubber"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IR", "country": "Iran", "tier": "global", "verified": false, "currency": "IRR", "unit": "hectare", "crops": ["wheat", "rice", "pistachios"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IQ", "country": "Iraq", "tier": "global", "verified": false, "currency": "IQD", "unit": "hectare", "crops": ["wheat", "barley", "dates"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IE", "country": "Ireland", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["barley", "wheat", "potatoes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IL", "country": "Israel", "tier": "global", "verified": false, "currency": "ILS", "unit": "hectare", "crops": ["citrus", "avocados", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "IT", "country": "Italy", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["grapes", "olives", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "JM", "country": "Jamaica", "tier": "global", "verified": false, "currency": "JMD", "unit": "hectare", "crops": ["sugarcane", "coffee", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "JP", "country": "Japan", "tier": "global", "verified": false, "currency": "JPY", "unit": "hectare", "crops": ["rice", "soybeans", "tea"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "JO", "country": "Jordan", "tier": "global", "verified": false, "currency": "JOD", "unit": "hectare", "crops": ["olives", "tomatoes", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KZ", "country": "Kazakhstan", "tier": "global", "verified": false, "currency": "KZT", "unit": "hectare", "crops": ["wheat", "barley", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KI", "country": "Kiribati", "tier": "global", "verified": false, "currency": "AUD", "unit": "hectare", "crops": ["copra", "taro", "breadfruit"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KP", "country": "North Korea", "tier": "global", "verified": false, "currency": "KPW", "unit": "hectare", "crops": ["rice", "corn", "potatoes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KR", "country": "South Korea", "tier": "global", "verified": false, "currency": "KRW", "unit": "hectare", "crops": ["rice", "barley", "vegetables"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KW", "country": "Kuwait", "tier": "global", "verified": false, "currency": "KWD", "unit": "hectare", "crops": ["dates", "vegetables", "fodder"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KG", "country": "Kyrgyzstan", "tier": "global", "verified": false, "currency": "KGS", "unit": "hectare", "crops": ["wheat", "potatoes", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LA", "country": "Laos", "tier": "global", "verified": false, "currency": "LAK", "unit": "hectare", "crops": ["rice", "coffee", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LV", "country": "Latvia", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LB", "country": "Lebanon", "tier": "global", "verified": false, "currency": "LBP", "unit": "hectare", "crops": ["grapes", "olives", "apples"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LI", "country": "Liechtenstein", "tier": "global", "verified": false, "currency": "CHF", "unit": "hectare", "crops": ["wheat", "barley", "corn"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LT", "country": "Lithuania", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LU", "country": "Luxembourg", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MY", "country": "Malaysia", "tier": "global", "verified": false, "currency": "MYR", "unit": "hectare", "crops": ["palm oil", "rubber", "rice"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MV", "country": "Maldives", "tier": "global", "verified": false, "currency": "MVR", "unit": "hectare", "crops": ["coconuts", "bananas", "papaya"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MT", "country": "Malta", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["potatoes", "tomatoes", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MH", "country": "Marshall Islands", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["coconuts", "taro", "breadfruit"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MX", "country": "Mexico", "tier": "global", "verified": false, "currency": "MXN", "unit": "hectare", "crops": ["maize", "avocados", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "FM", "country": "Micronesia", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["copra", "taro", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MD", "country": "Moldova", "tier": "global", "verified": false, "currency": "MDL", "unit": "hectare", "crops": ["grapes", "wheat", "sunflower"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MC", "country": "Monaco", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["urban horticulture"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MN", "country": "Mongolia", "tier": "global", "verified": false, "currency": "MNT", "unit": "hectare", "crops": ["wheat", "barley", "potatoes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ME", "country": "Montenegro", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["grapes", "olives", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MM", "country": "Myanmar", "tier": "global", "verified": false, "currency": "MMK", "unit": "hectare", "crops": ["rice", "pulses", "beans"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NR", "country": "Nauru", "tier": "global", "verified": false, "currency": "AUD", "unit": "hectare", "crops": ["coconuts", "vegetables"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NP", "country": "Nepal", "tier": "global", "verified": false, "currency": "NPR", "unit": "hectare", "crops": ["rice", "maize", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NL", "country": "Netherlands", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["potatoes", "tulips", "dairy"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NZ", "country": "New Zealand", "tier": "global", "verified": false, "currency": "NZD", "unit": "hectare", "crops": ["kiwifruit", "apples", "dairy"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NI", "country": "Nicaragua", "tier": "global", "verified": false, "currency": "NIO", "unit": "hectare", "crops": ["coffee", "sugarcane", "beans"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "MK", "country": "North Macedonia", "tier": "global", "verified": false, "currency": "MKD", "unit": "hectare", "crops": ["tobacco", "grapes", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "NO", "country": "Norway", "tier": "global", "verified": false, "currency": "NOK", "unit": "hectare", "crops": ["barley", "oats", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "OM", "country": "Oman", "tier": "global", "verified": false, "currency": "OMR", "unit": "hectare", "crops": ["dates", "limes", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PK", "country": "Pakistan", "tier": "global", "verified": false, "currency": "PKR", "unit": "hectare", "crops": ["wheat", "rice", "cotton"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PW", "country": "Palau", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["taro", "cassava", "coconuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PA", "country": "Panama", "tier": "global", "verified": false, "currency": "PAB", "unit": "hectare", "crops": ["bananas", "rice", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PG", "country": "Papua New Guinea", "tier": "global", "verified": false, "currency": "PGK", "unit": "hectare", "crops": ["coffee", "cocoa", "palm oil"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PY", "country": "Paraguay", "tier": "global", "verified": false, "currency": "PYG", "unit": "hectare", "crops": ["soybeans", "corn", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PE", "country": "Peru", "tier": "global", "verified": false, "currency": "PEN", "unit": "hectare", "crops": ["asparagus", "coffee", "quinoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PH", "country": "Philippines", "tier": "global", "verified": false, "currency": "PHP", "unit": "hectare", "crops": ["rice", "coconut", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PL", "country": "Poland", "tier": "global", "verified": false, "currency": "PLN", "unit": "hectare", "crops": ["wheat", "apples", "potatoes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "PT", "country": "Portugal", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["olives", "grapes", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "QA", "country": "Qatar", "tier": "global", "verified": false, "currency": "QAR", "unit": "hectare", "crops": ["dates", "greenhouse veg"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "RO", "country": "Romania", "tier": "global", "verified": false, "currency": "RON", "unit": "hectare", "crops": ["maize", "wheat", "sunflower"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "RU", "country": "Russia", "tier": "global", "verified": false, "currency": "RUB", "unit": "hectare", "crops": ["wheat", "barley", "sunflower"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "KN", "country": "Saint Kitts and Nevis", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["sugarcane", "vegetables"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LC", "country": "Saint Lucia", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["bananas", "coconuts", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "VC", "country": "Saint Vincent and the Grenadines", "tier": "global", "verified": false, "currency": "XCD", "unit": "hectare", "crops": ["bananas", "arrowroot"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "WS", "country": "Samoa", "tier": "global", "verified": false, "currency": "WST", "unit": "hectare", "crops": ["coconuts", "taro", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SM", "country": "San Marino", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "grapes", "olives"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SA", "country": "Saudi Arabia", "tier": "global", "verified": false, "currency": "SAR", "unit": "hectare", "crops": ["dates", "wheat", "alfalfa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "RS", "country": "Serbia", "tier": "global", "verified": false, "currency": "RSD", "unit": "hectare", "crops": ["maize", "wheat", "raspberries"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SG", "country": "Singapore", "tier": "global", "verified": false, "currency": "SGD", "unit": "hectare", "crops": ["hydroponics", "leafy greens"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SK", "country": "Slovakia", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SI", "country": "Slovenia", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["corn", "wheat", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SB", "country": "Solomon Islands", "tier": "global", "verified": false, "currency": "SBD", "unit": "hectare", "crops": ["palm oil", "cocoa", "copra"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "ES", "country": "Spain", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["olives", "grapes", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "LK", "country": "Sri Lanka", "tier": "global", "verified": false, "currency": "LKR", "unit": "hectare", "crops": ["tea", "rice", "coconuts"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SR", "country": "Suriname", "tier": "global", "verified": false, "currency": "SRD", "unit": "hectare", "crops": ["rice", "bananas", "palm oil"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SE", "country": "Sweden", "tier": "global", "verified": false, "currency": "SEK", "unit": "hectare", "crops": ["wheat", "barley", "oats"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "CH", "country": "Switzerland", "tier": "global", "verified": false, "currency": "CHF", "unit": "hectare", "crops": ["wheat", "sugar beet", "dairy"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "SY", "country": "Syria", "tier": "global", "verified": false, "currency": "SYP", "unit": "hectare", "crops": ["wheat", "barley", "olives"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TJ", "country": "Tajikistan", "tier": "global", "verified": false, "currency": "TJS", "unit": "hectare", "crops": ["cotton", "wheat", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TH", "country": "Thailand", "tier": "global", "verified": false, "currency": "THB", "unit": "hectare", "crops": ["rice", "rubber", "cassava"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TL", "country": "Timor-Leste", "tier": "global", "verified": false, "currency": "USD", "unit": "hectare", "crops": ["coffee", "rice", "maize"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TO", "country": "Tonga", "tier": "global", "verified": false, "currency": "TOP", "unit": "hectare", "crops": ["squash", "coconuts", "vanilla"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TT", "country": "Trinidad and Tobago", "tier": "global", "verified": false, "currency": "TTD", "unit": "hectare", "crops": ["cocoa", "sugarcane", "citrus"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TR", "country": "Turkey", "tier": "global", "verified": false, "currency": "TRY", "unit": "hectare", "crops": ["wheat", "hazelnuts", "apricots"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TM", "country": "Turkmenistan", "tier": "global", "verified": false, "currency": "TMT", "unit": "hectare", "crops": ["cotton", "wheat", "melons"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "TV", "country": "Tuvalu", "tier": "global", "verified": false, "currency": "AUD", "unit": "hectare", "crops": ["copra", "taro", "bananas"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "UA", "country": "Ukraine", "tier": "global", "verified": false, "currency": "UAH", "unit": "hectare", "crops": ["wheat", "sunflower", "corn"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "AE", "country": "United Arab Emirates", "tier": "global", "verified": false, "currency": "AED", "unit": "hectare", "crops": ["dates", "hydroponics"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "GB", "country": "United Kingdom", "tier": "global", "verified": false, "currency": "GBP", "unit": "hectare", "crops": ["wheat", "barley", "rapeseed"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "UY", "country": "Uruguay", "tier": "global", "verified": false, "currency": "UYU", "unit": "hectare", "crops": ["soybeans", "rice", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "UZ", "country": "Uzbekistan", "tier": "global", "verified": false, "currency": "UZS", "unit": "hectare", "crops": ["cotton", "wheat", "grapes"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "VU", "country": "Vanuatu", "tier": "global", "verified": false, "currency": "VUV", "unit": "hectare", "crops": ["copra", "kava", "cocoa"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "VA", "country": "Vatican City", "tier": "global", "verified": false, "currency": "EUR", "unit": "hectare", "crops": ["gardens/ornamental"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "VE", "country": "Venezuela", "tier": "global", "verified": false, "currency": "VES", "unit": "hectare", "crops": ["corn", "rice", "coffee"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "VN", "country": "Vietnam", "tier": "global", "verified": false, "currency": "VND", "unit": "hectare", "crops": ["rice", "coffee", "cashew"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}, {"code": "YE", "country": "Yemen", "tier": "global", "verified": false, "currency": "YER", "unit": "hectare", "crops": ["coffee", "sorghum", "wheat"], "markets": ["National/Regional Markets"], "dataLaw": "Automated ISO Baseline"}];
+
+    const TIERS = [
+      { id: "all", label: "All" },
+      { id: "home", label: "ZW" },
+      { id: "sadc", label: "SADC" },
+      { id: "africa", label: "Africa" },
+      { id: "global", label: "Global" }
+    ];
+
+    let activeTier = "all";
+    let activeCode = "ZW";
+    let online = true;
+    let optimalRain = false;
+    let chain = [
+      { idx: 1, crop: "maize", area: 1.5, harvest: 1800, prevHash: "0".repeat(64), blockHash: "ba3c04bc1aa92b9ec45a9a2ec4b6893432a7fcaacb6ce37011e13df0162017ec" }
+    ];
+
+    const tierPills = document.getElementById("tierPills");
+    const searchInput = document.getElementById("searchInput");
+    const countryList = document.getElementById("countryList");
+    const countPill = document.getElementById("countPill");
+    const countryDetails = document.getElementById("countryDetails");
+    const packBadge = document.getElementById("packBadge");
+    const packHeading = document.getElementById("packHeading");
+    const unitLabel = document.getElementById("unitLabel");
+
+    function renderTiers() {
+      tierPills.innerHTML = TIERS.map(t =>
+        `<button class="tier-btn ${t.id === activeTier ? "active" : ""}" data-tier="${t.id}" type="button">${t.label}</button>`
+      ).join("");
+      tierPills.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { activeTier = btn.dataset.tier; renderTiers(); renderSidebar(); };
+      });
+    }
+
+    function renderSidebar() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PACKS.filter(p =>
+        (activeTier === "all" || p.tier === activeTier) &&
+        (!q || p.country.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.currency.toLowerCase().includes(q))
+      );
+      countPill.textContent = filtered.length;
+      if (!filtered.some(p => p.code === activeCode) && filtered.length) {
+        activeCode = filtered[0].code;
+      }
+      countryList.innerHTML = filtered.map(p => `
+        <button class="country-item ${p.code === activeCode ? "active" : ""}" data-code="${p.code}" type="button">
+          <div>
+            <div class="c-name">${p.country} (${p.code})</div>
+            <div class="c-sub">${p.tier.toUpperCase()} &bull; ${p.currency} &bull; ${p.unit}</div>
+          </div>
+          <span class="c-badge ${p.verified ? "verified" : ""}">${p.verified ? "LOCAL" : "ISO"}</span>
+        </button>
+      `).join("");
+      countryList.querySelectorAll(".country-item").forEach(btn => {
+        btn.onclick = () => {
+          activeCode = btn.dataset.code;
+          renderSidebar();
+          renderCountryCard();
+        };
+      });
+      renderCountryCard();
+    }
+
+    function renderCountryCard() {
+      const pack = PACKS.find(p => p.code === activeCode) || PACKS[0];
+      document.getElementById("activeCountryName").textContent = `${pack.country} (${pack.code})`;
+      document.getElementById("activeTierSub").textContent = `Tier: ${pack.tier.toUpperCase()} • ${pack.currency} • ${pack.unit}`;
+      packHeading.textContent = `${pack.country} Country Pack`;
+      packBadge.textContent = pack.verified ? "Verified Local Pack" : "Global Baseline";
+      packBadge.className = `badge ${pack.verified ? "verified" : "baseline"}`;
+      unitLabel.textContent = pack.unit;
+      document.getElementById("cropInput").value = pack.crops[0] || "maize";
+      countryDetails.innerHTML = `
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Currency</strong>${pack.currency}</div>
+          <div class="meta-box"><strong>Area Unit</strong>${pack.unit}</div>
+          <div class="meta-box"><strong>Markets</strong>${pack.markets.join(", ")}</div>
+          <div class="meta-box"><strong>Data Law</strong>${pack.dataLaw}</div>
+        </div>
+        <div class="chips">
+          ${pack.crops.map(c => `<span class="chip">${c}</span>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderChart() {
+      const bars = optimalRain
+        ? [4, 7, 12, 3, 2, 9, 15, 6, 4, 8, 11, 5, 3, 6]
+        : [1.2, 0.4, 0.8, 1.5, 0.2, 0.0, 1.1, 0.5, 0.9, 0.3, 0.6, 0.4, 0.2, 0.25];
+      const total = bars.reduce((a, b) => a + b, 0).toFixed(2);
+      const status = Number(total) >= 15 ? "Healthy" : "Drought Watch";
+      const ndvi = Number(total) >= 15 ? "0.64" : "0.38";
+      const temp = Number(total) >= 15 ? "22.60" : "25.24";
+
+      document.getElementById("riskStatus").textContent = status;
+      document.getElementById("riskDetail").textContent = `${total} mm rain • ${temp}°C • NDVI ${ndvi}`;
+
+      const maxVal = Math.max(...bars, 16);
+      const svg = document.getElementById("chart");
+      svg.innerHTML = bars.map((v, i) => {
+        const h = Math.max(6, (v / maxVal) * 150);
+        const x = 22 + i * 37.5;
+        const y = 176 - h;
+        const fill = Number(total) >= 15 ? "#0f766e" : "#d97706";
+        return `
+          <rect x="${x}" y="${y}" width="24" height="${h}" rx="5" fill="${fill}" />
+          <text x="${x + 12}" y="195" text-anchor="middle" font-size="10" fill="#4b6355">D${i + 1}</text>
+        `;
+      }).join("");
+    }
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function renderLedger() {
+      const totalYield = chain.reduce((s, b) => s + b.harvest, 0);
+      const score = Math.min(1000, 350 + chain.length * 85 + Math.min(300, Math.round(totalYield / 20)));
+      const grade = score >= 800 ? "A" : score >= 650 ? "B" : score >= 500 ? "C" : "D";
+      document.getElementById("scoreVal").textContent = `${score} / 1000`;
+      document.getElementById("gradeVal").textContent = `Grade ${grade} • ${chain.length} block${chain.length === 1 ? "" : "s"} • ${totalYield.toLocaleString()} kg`;
+      const pct = Math.round(score / 10);
+      document.getElementById("scoreBar").style.width = `${pct}%`;
+      document.getElementById("scorePct").textContent = `${pct}%`;
+
+      const list = document.getElementById("chainList");
+      list.innerHTML = [...chain].reverse().map(b => `
+        <div class="block">
+          <div><strong>Block #${b.idx}</strong> &bull; ${b.crop} &bull; ${b.area} &bull; ${b.harvest} kg</div>
+          <div class="hash">SHA-256: ${b.blockHash}</div>
+          <button class="copy-btn" type="button" data-hash="${b.blockHash}">Copy Hash</button>
+        </div>
+      `).join("");
+      list.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.onclick = () => navigator.clipboard?.writeText(btn.dataset.hash);
+      });
+    }
+
+    document.getElementById("harvestForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const prevHash = chain[chain.length - 1].blockHash;
+      const crop = document.getElementById("cropInput").value.trim() || "maize";
+      const area = Number(document.getElementById("areaInput").value) || 1;
+      const harvest = Number(document.getElementById("harvestInput").value) || 0;
+      const fert = Number(document.getElementById("fertInput").value) || 0;
+      const payload = JSON.stringify({ idx: chain.length + 1, country: activeCode, crop, area, harvest, fert, prevHash });
+      const blockHash = await sha256Hex(payload);
+      chain.push({ idx: chain.length + 1, crop, area, harvest, prevHash, blockHash });
+      renderLedger();
+    };
+
+    document.getElementById("toggleWeatherBtn").onclick = (e) => {
+      optimalRain = !optimalRain;
+      e.target.textContent = optimalRain ? "Simulate Drought Watch" : "Simulate Optimal Rain";
+      renderChart();
+    };
+
+    document.getElementById("netBtn").onclick = (e) => {
+      online = !online;
+      e.target.textContent = online ? "Online Mode" : "Offline Queue";
+      e.target.classList.toggle("offline", !online);
+    };
+
+    searchInput.oninput = renderSidebar;
+
+    setInterval(() => {
+      document.getElementById("clock").textContent = new Date().toLocaleTimeString([], { hour12: false }) + " CAT";
+    }, 1000);
+
+    renderTiers();
+    renderSidebar();
+    renderChart();
+    renderLedger();
+  </script>
+</body>
+</html>
+
