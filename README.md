@@ -1,34 +1,55 @@
-# AFI Global v2.0 — Agriculture For Impact
+# Agri Impact Ledger (AFI Global v2.0)
 
-Modular, offline-first agricultural intelligence and verification platform designed for a **tiered global rollout**:
+[![CI](https://img.shields.io/github/actions/workflow/status/Masngo/agri-impact-ledger/ci.yml?branch=main&label=CI)](https://github.com/Masngo/agri-impact-ledger/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-15803d.svg)](./LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0284c7.svg)](https://Masngo.github.io/agri-impact-ledger/)
+[![ISO-3166 Packs](https://img.shields.io/badge/Countries-194%20Packs-0f766e.svg)](#country-pack-rollout)
+[![Telemetry](https://img.shields.io/badge/Telemetry-NASA%20POWER-d97706.svg)](#architecture)
 
-**Zimbabwe (`ZW`, Home) → SADC → Africa → Global (195+ ISO-3166 territories)**
+**Agri Impact Ledger** is an international agricultural intelligence platform and monorepo built around **Agriculture For Impact (AFI)**. It pairs a tiered ISO-3166 rollout (`ZW` -> `SADC` -> `Africa` -> `Global`) with NASA POWER weather/NDVI risk modeling, a chained SHA-256 harvest ledger for agricultural credit scoring, and an interactive dashboard.
 
-## Architecture
+## Key Features
 
-- **`apps/web`** — Next.js App Router operator dashboard with rollout tier pills (`All`, `ZW`, `SADC`, `Africa`, `Global`), live country search, `Verified Local Pack` vs `Global Baseline` badges, farmer registration, and SHA-256 harvest ledger entry.
-- **`services/api`** — Express/TypeScript API serving:
-  - `GET /api/countries?q=&tier=`
-  - `GET /api/country/:code`
-  - `POST /api/farmers/register`
-  - `GET /api/farms/:id/risk?days=14`
-  - `POST /api/verified/records` (SHA-256 hash-chained harvest ledger)
-  - `GET /api/verified/:farmerId/credit-score`
-- **`services/ndvi`** — FastAPI telemetry service integrating NASA POWER rainfall/temperature and NDVI vigor assessment with graceful offline fallback.
-- **`packages/country-packs`** — Two-tier country registry powered by `world-countries` with hand-crafted verified local packs (`ZW`, `ZM`, `MW`, `ZA`, `MZ`, `KE`, `IN`) and an `overrides/` folder for all ISO-3166 baseline territories.
-- **`db/init.sql`** — PostgreSQL schema with seeded Zimbabwe data (**Mbare Plot A**).
+- **194-Country Explorer (`afi_global_dashboard_v3.html`):** Sticky, searchable sidebar with tier filters (`All`, `ZW`, `SADC`, `Africa`, `Global`), local vs. ISO baseline badges, currency/area-unit metadata, and staple crop chips.
+- **Live Telemetry & Streaming Charts:** Rolling SVG rainfall/temperature chart with `Online Mode / Offline Queue` toggling, live stream pause/resume, and Drought Watch vs. Optimal Rain simulation.
+- **Verifiable SHA-256 Harvest Ledger:** Client-side Web Crypto API block chaining with copyable hashes and dynamic credit score/grade calculation.
+- **Containerized Monorepo Architecture:** Designed for Next.js (`apps/web`), Express (`services/api`), FastAPI (`services/ndvi`), PostgreSQL, and shared country packs.
 
-## Quick Start
+## Repository Layout
 
-```bash
-cp .env.example .env
-npm install
-npm run generate:overrides   # Generates ISO-3166 baseline JSONs into packages/country-packs/overrides/
-npm run validate:packs       # Validates JSON integrity & prints tier counts
-docker compose up --build -d
-bash scripts/smoke-test.sh   # End-to-end health & API verification
-```
+```text
+agri-impact-ledger/
+├── apps/web/                        # Next.js web application
+├── services/api/                    # Express API & ledger endpoints
+├── services/ndvi/                   # FastAPI NASA POWER / NDVI service
+├── packages/country-packs/          # ISO-3166 country pack definitions
+├── docs/index.html                  # GitHub Pages static dashboard build
+├── afi_global_dashboard_v3.html     # Standalone interactive dashboard
+├── LICENSE                          # MIT License
+└── README.md
 
-- **Web Dashboard:** http://localhost:3000
-- **Express API:** http://localhost:4000
-- **FastAPI NDVI/Weather:** http://localhost:8000/docs
+Quick Start
+1. Open the Standalone Dashboard
+start afi_global_dashboard_v3.html
+2. Run the Docker Stack
+docker compose up -d web && start http://localhost:3000
+Country Pack Rollout
+Tier	Scope	Notes
+Home	Zimbabwe (ZW)	Pinned first with local market & regulatory metadata
+SADC	Southern Africa	Regional wholesale markets and crop baselines
+Africa	Continental	Expanded national baselines across African markets
+Global	Worldwide	194-nation ISO-3166 coverage for cross-border comparison
+License
+
+Released under the MIT License.
+
+## Badges & External Links
+
+[![Live Dashboard](https://img.shields.io/badge/LIVE%20DEMO-GitHub%20Pages-0284c7?style=for-the-badge&logo=githubpages&logoColor=white)](https://Masngo.github.io/agri-impact-ledger/)
+[![CI Pipeline](https://img.shields.io/badge/CI-GitHub%20Actions-16a34a?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Masngo/agri-impact-ledger/actions)
+[![NASA POWER](https://img.shields.io/badge/TELEMETRY-NASA%20POWER-d97706?style=for-the-badge&logo=nasa&logoColor=white)](https://power.larc.nasa.gov/)
+[![Web Crypto](https://img.shields.io/badge/LEDGER-SHA--256%20Crypto-7c3aed?style=for-the-badge&logo=letsencrypt&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest)
+[![ISO 3166](https://img.shields.io/badge/ROLLOUT-194%20ISO--3166%20PACKS-0f766e?style=for-the-badge&logo=openstreetmap&logoColor=white)](https://www.iso.org/iso-3166-country-codes.html)
+[![Docker](https://img.shields.io/badge/STACK-Docker%20Compose-2496ed?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![License](https://img.shields.io/badge/LICENSE-MIT-be123c?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
+[![Devpost](https://img.shields.io/badge/SHOWCASE-Devpost-003e54?style=for-the-badge&logo=devpost&logoColor=white)](https://devpost.com/dewhemasango)
