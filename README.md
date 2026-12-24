@@ -1,6 +1,13 @@
 # Agri Impact Ledger (AFI Global v2.0)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Masngo/agri-impact-ledger/ci.yml?branch=main&label=CI)](https://github.com/Masngo/agri-impact-ledger/actions)
+[![CI](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2e7d32)](https://github.com/Masngo/agri-impact-ledger/blob/main/LICENSE)
+[![Demo: GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0288d1)](https://masngo.github.io/agri-impact-ledger/)
+[![Countries: 194 Packs](https://img.shields.io/badge/Countries-194%20Packs-00796b)](#country-pack-rollout)
+[![Telemetry: NASA POWER](https://img.shields.io/badge/Telemetry-NASA%20POWER-ef6c00)](https://power.larc.nasa.gov/)
+[![Maize ZW Metrics](https://img.shields.io/badge/Maize%20ZW%20RMSE-1728%20kg%2Fha%20(external%20csv)-2e7d32)](https://github.com/Masngo/agri-impact-ledger/blob/main/services/ndvi/eval/metrics.json)
+
+](https://github.com/Masngo/agri-impact-ledger/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-15803d.svg)](./LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0284c7.svg)](https://Masngo.github.io/agri-impact-ledger/)
 [![ISO-3166 Packs](https://img.shields.io/badge/Countries-194%20Packs-0f766e.svg)](#country-pack-rollout)
