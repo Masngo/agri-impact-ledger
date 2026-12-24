@@ -64,3 +64,24 @@ Released under the MIT License.
 | **SADC** | Southern Africa | Regional wholesale markets and crop baselines |
 | **Africa** | Continental | Expanded national baselines across African markets |
 | **Global** | Worldwide | 194-nation ISO-3166 coverage for cross-border comparison |
+
+## Research Benchmark (Maize: ZW → SADC)
+
+[![Benchmark](https://img.shields.io/badge/Benchmark-Maize%20ZW%20%E2%86%92%20SADC-2e7d32)](#research-benchmark-maize-zw--sadc)
+[![Validation](https://img.shields.io/badge/CV-Spatial--Temporal%20%2B%20Transfer-1565c0)](#experimental-protocol)
+[![Lineage](https://img.shields.io/badge/Lineage-SHA--256%20Ledger-455a64)](#experimental-protocol)
+
+**Research Question:** To what extent does combining NASA POWER meteorological telemetry with satellite-derived vegetation indicators (NDVI/EVI anomalies) improve maize yield prediction (`kg/ha`) and drought-risk calibration across Zimbabwe (`ZW`) districts and SADC transfer cohorts?
+
+### Experimental Protocol
+* **Scope & Progression:** Stage 1 anchors on Zimbabwe (`ZW`) district-level (`ADM2`) maize with `ADM1` provincial fallback and Natural Farming Region (`NR I–V`) grouping, progressing through SADC (`ZM`, `MW`, `ZA`, `MZ`, `TZ`, `BW`), continental Africa, and 194-nation ISO-3166 packs.
+* **Validation Splits:** `GroupKFold` by agro-ecological zone (spatial) plus latest-season holdout and zero-shot `ZW → SADC` transfer evaluation (temporal/regional).
+* **Baselines & Metrics:** Median climatology vs. LightGBM regressor/classifier; yield tracked via `RMSE` and `MAE` (`kg/ha`), drought risk via `ROC-AUC` and `Brier score`.
+* **Dataset & Ledger Lineage:** Every run records `dataset_sha256` and `source_type` (`official_crop_cut`, `extension_verified`, `statistical_baseline`, `self_reported`) in `services/ndvi/eval/metrics.json` so unverified entries stay separated from training labels.
+
+### Key Pipeline Artifacts
+* `services/ndvi/datasets/maize_zw_sadc_schema.json` — Record schema and provenance rules
+* `services/ndvi/pipelines/fetch_nasa_power.py` — Daily NASA POWER ingestion + SHA-256 manifest
+* `services/ndvi/pipelines/build_features.py` — Seasonal rainfall, GDD, dry-spell, and NDVI anomaly builder
+* `services/ndvi/pipelines/train_baseline.py` — Spatial-temporal CV + LightGBM benchmark runner
+* `scripts/verify_maize_pipeline.py` — CI smoke test executed by `.github/workflows/ci.yml`
