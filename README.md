@@ -1,5 +1,7 @@
 # Agri Impact Ledger (AFI Global v2.0)
 
+![Maize ZW RMSE](https://img.shields.io/endpoint?url=https%3A%2F%2Fmasngo.github.io%2Fagri-impact-ledger%2Fdocs%2Fmetrics-badge.json)
+
 [![CI](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2e7d32)](https://github.com/Masngo/agri-impact-ledger/blob/main/LICENSE)
 [![Demo: GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0288d1)](https://masngo.github.io/agri-impact-ledger/)
