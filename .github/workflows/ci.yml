@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: test -f LICENSE && test -f README.md && test -f docs/index.html
+      - run: test -f LICENSE && test -f README.md && test -f docs/index.html && test -f docs/metrics-badge.json
