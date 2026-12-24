@@ -7,7 +7,6 @@
 [![Demo: GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0288d1)](https://masngo.github.io/agri-impact-ledger/)
 [![Countries: 194 Packs](https://img.shields.io/badge/Countries-194%20Packs-00796b)](#country-pack-rollout)
 [![Telemetry: NASA POWER](https://img.shields.io/badge/Telemetry-NASA%20POWER-ef6c00)](https://power.larc.nasa.gov/)
-[![Maize ZW Metrics](https://img.shields.io/badge/Maize%20ZW%20RMSE-1728%20kg%2Fha%20(external%20csv)-2e7d32)](https://github.com/Masngo/agri-impact-ledger/blob/main/services/ndvi/eval/metrics.json)
 
 **Agri Impact Ledger** is an international agricultural intelligence platform and monorepo built around **Agriculture For Impact (AFI)**. It pairs a tiered ISO-3166 rollout (`ZW` -> `SADC` -> `Africa` -> `Global`) with NASA POWER weather/NDVI risk modeling, a chained SHA-256 harvest ledger for agricultural credit scoring, and an interactive dashboard.
 
@@ -77,7 +76,7 @@ Released under the MIT License.
 ### Experimental Protocol
 * **Scope & Progression:** Stage 1 anchors on Zimbabwe (`ZW`) district-level (`ADM2`) maize with `ADM1` provincial fallback and Natural Farming Region (`NR I–V`) grouping, progressing through SADC (`ZM`, `MW`, `ZA`, `MZ`, `TZ`, `BW`), continental Africa, and 194-nation ISO-3166 packs.
 * **Validation Splits:** `GroupKFold` by agro-ecological zone (spatial) plus latest-season holdout and zero-shot `ZW → SADC` transfer evaluation (temporal/regional).
-* **Baselines & Metrics:** Median climatology vs. LightGBM regressor/classifier; yield tracked via `RMSE` and `MAE` (`kg/ha`), drought risk via `ROC-AUC` and `Brier score`.
+* **Planned evaluation (not yet run):** Median climatology vs. LightGBM regressor/classifier; yield tracked via `RMSE` and `MAE` (`kg/ha`), drought risk via `ROC-AUC` and `Brier score`.
 * **Dataset & Ledger Lineage:** Every run records `dataset_sha256` and `source_type` (`official_crop_cut`, `extension_verified`, `statistical_baseline`, `self_reported`) in `services/ndvi/eval/metrics.json` so unverified entries stay separated from training labels.
 
 ### Key Pipeline Artifacts
