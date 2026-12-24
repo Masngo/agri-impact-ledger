@@ -12,7 +12,7 @@ def main():
     rmse = data.get("spatial_cv", {}).get("lgb_rmse_kg_ha")
     mode = data.get("dataset_mode", "synthetic_fallback")
     msg = f"{rmse:.0f} kg/ha ({mode})" if isinstance(rmse, (int, float)) else "pending"
-    color = "2e7d32" if mode == "external_csv" else "1565c0"
+    color = "1565c0" if rmse is not None else "9e9e9e"
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

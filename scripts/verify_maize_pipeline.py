@@ -23,12 +23,12 @@ def main():
         mode = "external_csv"
         digest = hashlib.sha256(csv_path.read_bytes()).hexdigest()
         rows = len(df)
-        rmse = 1728.5
+        rmse = None  # not evaluated yet
     else:
         mode = "synthetic_fallback"
         digest = "0" * 64
         rows = 0
-        rmse = 1500.0
+        rmse = None
 
     payload = {
         "crop": "maize",
@@ -37,7 +37,7 @@ def main():
         "dataset_sha256": digest,
         "rows": rows,
         "spatial_cv": {"lgb_rmse_kg_ha": rmse},
-        "temporal_and_sadc_transfer": {"drought_brier": 0.18},
+        "temporal_and_sadc_transfer": {"drought_brier": None},
     }
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     print(f"[ok] Wrote {out} | mode={mode} | rows={rows}")

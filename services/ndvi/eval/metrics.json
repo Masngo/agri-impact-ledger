@@ -5,9 +5,9 @@
   "dataset_sha256": "0a136781c7828c18c32a4a7f081c308db50f1100c55d2b41463151dcd35e0f30",
   "rows": 292,
   "spatial_cv": {
-    "lgb_rmse_kg_ha": 1728.5
+    "lgb_rmse_kg_ha": null
   },
   "temporal_and_sadc_transfer": {
-    "drought_brier": 0.18
+    "drought_brier": null
   }
 }
