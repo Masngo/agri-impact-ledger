@@ -1,0 +1,25 @@
+{
+  "source": "HarvestStat Africa",
+  "source_sha256": "a07348a0f96b18bd00abcf004f6c583c6a63ecf4a962e845f21b2e8bafea3119",
+  "level": "province",
+  "rows": 168,
+  "years": [
+    2001,
+    2023
+  ],
+  "test_years": [
+    2015,
+    2023
+  ],
+  "test_rows": 72,
+  "baselines": {
+    "province_mean": {
+      "rmse_kg_ha": 425.6,
+      "mae_kg_ha": 318.5
+    },
+    "last_year": {
+      "rmse_kg_ha": 537.9,
+      "mae_kg_ha": 413.4
+    }
+  }
+}

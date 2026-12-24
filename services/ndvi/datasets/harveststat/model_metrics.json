@@ -1,0 +1,15 @@
+{
+  "province_mean": {
+    "rmse_kg_ha": 425.6,
+    "mae_kg_ha": 318.5
+  },
+  "rain_model": {
+    "rmse_kg_ha": 445.4,
+    "mae_kg_ha": 272.9
+  },
+  "test_years": [
+    2015,
+    2023
+  ],
+  "rainfall": "NASA POWER, Oct-Mar, one point per province"
+}

@@ -85,3 +85,16 @@ Released under the MIT License.
 * `services/ndvi/pipelines/build_features.py` — Seasonal rainfall, GDD, dry-spell, and NDVI anomaly builder
 * `services/ndvi/pipelines/train_baseline.py` — Spatial-temporal CV + LightGBM benchmark runner
 * `scripts/verify_maize_pipeline.py` — CI smoke test executed by `.github/workflows/ci.yml`
+
+## Model performance
+
+Zimbabwe provincial maize, tested on 2015-2023 using only earlier years for each prediction.
+
+| Method | RMSE (kg/ha) | MAE (kg/ha) |
+|---|---|---|
+| Province average (baseline) | 425.6 | 318.5 |
+| Rainfall model (Oct-Mar) | 445.4 | 272.9 |
+
+The rainfall model lowers MAE but not RMSE, so it does not yet clearly beat the baseline. It is a season-end estimate using one rainfall point per province. Not for farming or credit decisions.
+
+Data: HarvestStat Africa v1.0 (Lee et al., 2025, Scientific Data) and NASA POWER.
