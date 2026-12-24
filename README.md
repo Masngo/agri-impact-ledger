@@ -5,6 +5,8 @@
 [![GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0284c7.svg)](https://Masngo.github.io/agri-impact-ledger/)
 [![ISO-3166 Packs](https://img.shields.io/badge/Countries-194%20Packs-0f766e.svg)](#country-pack-rollout)
 [![Telemetry](https://img.shields.io/badge/Telemetry-NASA%20POWER-d97706.svg)](#architecture)
+[![Maize ZW Metrics](https://img.shields.io/endpoint?url=https%3A%2F%2Fmasngo.github.io%2Fagri-impact-ledger%2Fmetrics-badge.json)](https://github.com/Masngo/agri-impact-ledger/blob/main/services/ndvi/eval/metrics.json)
+
 
 **Agri Impact Ledger** is an international agricultural intelligence platform and monorepo built around **Agriculture For Impact (AFI)**. It pairs a tiered ISO-3166 rollout (`ZW` -> `SADC` -> `Africa` -> `Global`) with NASA POWER weather/NDVI risk modeling, a chained SHA-256 harvest ledger for agricultural credit scoring, and an interactive dashboard.
 
