@@ -1,0 +1,30 @@
+{
+  "code": "LK",
+  "country": "Sri Lanka",
+  "dialCode": "+94",
+  "currency": "LKR",
+  "unit": "hectare",
+  "defaultLanguage": "sin",
+  "languages": [
+    "sin",
+    "tam"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

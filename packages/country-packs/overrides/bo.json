@@ -1,0 +1,32 @@
+{
+  "code": "BO",
+  "country": "Bolivia",
+  "dialCode": "+591",
+  "currency": "BOB",
+  "unit": "hectare",
+  "defaultLanguage": "aym",
+  "languages": [
+    "aym",
+    "grn",
+    "que",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

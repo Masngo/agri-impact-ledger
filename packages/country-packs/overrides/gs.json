@@ -1,0 +1,29 @@
+{
+  "code": "GS",
+  "country": "South Georgia",
+  "dialCode": "+500",
+  "currency": "SHP",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

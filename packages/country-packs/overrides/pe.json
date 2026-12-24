@@ -1,0 +1,31 @@
+{
+  "code": "PE",
+  "country": "Peru",
+  "dialCode": "+51",
+  "currency": "PEN",
+  "unit": "hectare",
+  "defaultLanguage": "aym",
+  "languages": [
+    "aym",
+    "que",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

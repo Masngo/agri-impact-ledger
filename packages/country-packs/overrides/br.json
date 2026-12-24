@@ -1,0 +1,29 @@
+{
+  "code": "BR",
+  "country": "Brazil",
+  "dialCode": "+55",
+  "currency": "BRL",
+  "unit": "hectare",
+  "defaultLanguage": "por",
+  "languages": [
+    "por"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

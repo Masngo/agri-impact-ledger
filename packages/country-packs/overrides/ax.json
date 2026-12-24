@@ -1,0 +1,29 @@
+{
+  "code": "AX",
+  "country": "Åland Islands",
+  "dialCode": "+35818",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "swe",
+  "languages": [
+    "swe"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

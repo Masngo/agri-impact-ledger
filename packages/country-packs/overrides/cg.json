@@ -1,0 +1,31 @@
+{
+  "code": "CG",
+  "country": "Republic of the Congo",
+  "dialCode": "+242",
+  "currency": "XAF",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra",
+    "kon",
+    "lin"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

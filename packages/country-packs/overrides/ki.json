@@ -1,0 +1,30 @@
+{
+  "code": "KI",
+  "country": "Kiribati",
+  "dialCode": "+686",
+  "currency": "AUD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "gil"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

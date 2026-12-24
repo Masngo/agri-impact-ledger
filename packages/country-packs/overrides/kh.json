@@ -1,0 +1,29 @@
+{
+  "code": "KH",
+  "country": "Cambodia",
+  "dialCode": "+855",
+  "currency": "KHR",
+  "unit": "hectare",
+  "defaultLanguage": "khm",
+  "languages": [
+    "khm"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

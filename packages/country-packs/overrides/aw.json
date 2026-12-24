@@ -1,0 +1,30 @@
+{
+  "code": "AW",
+  "country": "Aruba",
+  "dialCode": "+297",
+  "currency": "AWG",
+  "unit": "hectare",
+  "defaultLanguage": "nld",
+  "languages": [
+    "nld",
+    "pap"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

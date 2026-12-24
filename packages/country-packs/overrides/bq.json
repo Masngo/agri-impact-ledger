@@ -1,0 +1,31 @@
+{
+  "code": "BQ",
+  "country": "Caribbean Netherlands",
+  "dialCode": "+599",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "nld",
+    "pap"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

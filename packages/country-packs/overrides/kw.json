@@ -1,0 +1,29 @@
+{
+  "code": "KW",
+  "country": "Kuwait",
+  "dialCode": "+965",
+  "currency": "KWD",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

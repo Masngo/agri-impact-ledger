@@ -1,0 +1,29 @@
+{
+  "code": "MK",
+  "country": "North Macedonia",
+  "dialCode": "+389",
+  "currency": "MKD",
+  "unit": "hectare",
+  "defaultLanguage": "mkd",
+  "languages": [
+    "mkd"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "DO",
+  "country": "Dominican Republic",
+  "dialCode": "+1",
+  "currency": "DOP",
+  "unit": "hectare",
+  "defaultLanguage": "spa",
+  "languages": [
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

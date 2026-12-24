@@ -1,0 +1,29 @@
+{
+  "code": "SM",
+  "country": "San Marino",
+  "dialCode": "+378",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "ita",
+  "languages": [
+    "ita"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "GH",
+  "country": "Ghana",
+  "dialCode": "+233",
+  "currency": "GHS",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

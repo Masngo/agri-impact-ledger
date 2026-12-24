@@ -1,0 +1,29 @@
+{
+  "code": "MM",
+  "country": "Myanmar",
+  "dialCode": "+95",
+  "currency": "MMK",
+  "unit": "acre",
+  "defaultLanguage": "mya",
+  "languages": [
+    "mya"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "LT",
+  "country": "Lithuania",
+  "dialCode": "+370",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "lit",
+  "languages": [
+    "lit"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

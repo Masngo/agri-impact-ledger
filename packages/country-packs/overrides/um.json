@@ -1,0 +1,29 @@
+{
+  "code": "UM",
+  "country": "United States Minor Outlying Islands",
+  "dialCode": "+268",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

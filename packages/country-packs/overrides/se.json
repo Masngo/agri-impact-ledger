@@ -1,0 +1,29 @@
+{
+  "code": "SE",
+  "country": "Sweden",
+  "dialCode": "+46",
+  "currency": "SEK",
+  "unit": "hectare",
+  "defaultLanguage": "swe",
+  "languages": [
+    "swe"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

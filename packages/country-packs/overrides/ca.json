@@ -1,0 +1,30 @@
+{
+  "code": "CA",
+  "country": "Canada",
+  "dialCode": "+1",
+  "currency": "CAD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "fra"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "TO",
+  "country": "Tonga",
+  "dialCode": "+676",
+  "currency": "TOP",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "ton"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

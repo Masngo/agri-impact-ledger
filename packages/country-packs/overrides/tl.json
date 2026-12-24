@@ -1,0 +1,30 @@
+{
+  "code": "TL",
+  "country": "Timor-Leste",
+  "dialCode": "+670",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "por",
+  "languages": [
+    "por",
+    "tet"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

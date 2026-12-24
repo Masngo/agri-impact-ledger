@@ -1,0 +1,29 @@
+{
+  "code": "PN",
+  "country": "Pitcairn Islands",
+  "dialCode": "+64",
+  "currency": "NZD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "UZ",
+  "country": "Uzbekistan",
+  "dialCode": "+998",
+  "currency": "UZS",
+  "unit": "hectare",
+  "defaultLanguage": "rus",
+  "languages": [
+    "rus",
+    "uzb"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

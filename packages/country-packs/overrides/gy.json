@@ -1,0 +1,29 @@
+{
+  "code": "GY",
+  "country": "Guyana",
+  "dialCode": "+592",
+  "currency": "GYD",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

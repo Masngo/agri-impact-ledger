@@ -1,0 +1,30 @@
+{
+  "code": "FO",
+  "country": "Faroe Islands",
+  "dialCode": "+298",
+  "currency": "DKK",
+  "unit": "hectare",
+  "defaultLanguage": "dan",
+  "languages": [
+    "dan",
+    "fao"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

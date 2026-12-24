@@ -1,0 +1,29 @@
+{
+  "code": "YT",
+  "country": "Mayotte",
+  "dialCode": "+262",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

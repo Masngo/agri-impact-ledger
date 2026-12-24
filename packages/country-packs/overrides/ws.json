@@ -1,0 +1,30 @@
+{
+  "code": "WS",
+  "country": "Samoa",
+  "dialCode": "+685",
+  "currency": "WST",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "smo"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

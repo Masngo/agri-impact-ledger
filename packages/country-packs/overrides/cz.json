@@ -1,0 +1,30 @@
+{
+  "code": "CZ",
+  "country": "Czechia",
+  "dialCode": "+420",
+  "currency": "CZK",
+  "unit": "hectare",
+  "defaultLanguage": "ces",
+  "languages": [
+    "ces",
+    "slk"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "ME",
+  "country": "Montenegro",
+  "dialCode": "+382",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "cnr",
+  "languages": [
+    "cnr"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "TH",
+  "country": "Thailand",
+  "dialCode": "+66",
+  "currency": "THB",
+  "unit": "hectare",
+  "defaultLanguage": "tha",
+  "languages": [
+    "tha"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

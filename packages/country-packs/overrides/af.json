@@ -1,0 +1,31 @@
+{
+  "code": "AF",
+  "country": "Afghanistan",
+  "dialCode": "+93",
+  "currency": "AFN",
+  "unit": "hectare",
+  "defaultLanguage": "prs",
+  "languages": [
+    "prs",
+    "pus",
+    "tuk"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

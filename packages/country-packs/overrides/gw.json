@@ -1,0 +1,30 @@
+{
+  "code": "GW",
+  "country": "Guinea-Bissau",
+  "dialCode": "+245",
+  "currency": "XOF",
+  "unit": "hectare",
+  "defaultLanguage": "por",
+  "languages": [
+    "por",
+    "pov"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

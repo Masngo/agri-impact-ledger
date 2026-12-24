@@ -1,0 +1,31 @@
+{
+  "code": "MU",
+  "country": "Mauritius",
+  "dialCode": "+230",
+  "currency": "MUR",
+  "unit": "hectare",
+  "defaultLanguage": "eng",
+  "languages": [
+    "eng",
+    "fra",
+    "mfe"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "IL",
+  "country": "Israel",
+  "dialCode": "+972",
+  "currency": "ILS",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "heb"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

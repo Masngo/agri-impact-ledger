@@ -1,0 +1,31 @@
+{
+  "code": "ER",
+  "country": "Eritrea",
+  "dialCode": "+291",
+  "currency": "ERN",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "eng",
+    "tir"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

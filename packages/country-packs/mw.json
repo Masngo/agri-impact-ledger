@@ -1,0 +1,29 @@
+{
+  "code": "MW",
+  "country": "Malawi",
+  "dialCode": "+265",
+  "currency": "MWK",
+  "defaultLanguage": "ny",
+  "languages": [
+    "ny",
+    "en",
+    "tum"
+  ],
+  "crops": [
+    "maize",
+    "groundnuts",
+    "soybeans",
+    "pigeon peas",
+    "tobacco"
+  ],
+  "markets": [
+    "Limbe Market",
+    "Agricultural Development and Marketing Corporation (ADMARC)"
+  ],
+  "dataLaw": "Data Protection Act 2024 (Malawi)",
+  "ussdCode": "*384#",
+  "mobileMoney": [
+    "TNM Mpamba",
+    "Airtel Money"
+  ]
+}

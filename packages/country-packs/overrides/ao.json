@@ -1,0 +1,29 @@
+{
+  "code": "AO",
+  "country": "Angola",
+  "dialCode": "+244",
+  "currency": "AOA",
+  "unit": "hectare",
+  "defaultLanguage": "por",
+  "languages": [
+    "por"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

@@ -1,0 +1,37 @@
+{
+  "code": "NA",
+  "country": "Namibia",
+  "dialCode": "+264",
+  "currency": "NAD",
+  "unit": "hectare",
+  "defaultLanguage": "afr",
+  "languages": [
+    "afr",
+    "deu",
+    "eng",
+    "her",
+    "hgm",
+    "kwn",
+    "loz",
+    "ndo",
+    "tsn"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

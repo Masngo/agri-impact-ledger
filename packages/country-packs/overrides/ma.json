@@ -1,0 +1,30 @@
+{
+  "code": "MA",
+  "country": "Morocco",
+  "dialCode": "+212",
+  "currency": "MAD",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "ber"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

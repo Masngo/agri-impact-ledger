@@ -1,0 +1,29 @@
+{
+  "code": "ID",
+  "country": "Indonesia",
+  "dialCode": "+62",
+  "currency": "IDR",
+  "unit": "hectare",
+  "defaultLanguage": "ind",
+  "languages": [
+    "ind"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

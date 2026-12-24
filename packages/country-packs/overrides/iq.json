@@ -1,0 +1,31 @@
+{
+  "code": "IQ",
+  "country": "Iraq",
+  "dialCode": "+964",
+  "currency": "IQD",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "arc",
+    "ckb"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

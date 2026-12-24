@@ -1,0 +1,28 @@
+{
+  "code": "KE",
+  "country": "Kenya",
+  "dialCode": "+254",
+  "currency": "KES",
+  "defaultLanguage": "sw",
+  "languages": [
+    "sw",
+    "en"
+  ],
+  "crops": [
+    "maize",
+    "tea",
+    "coffee",
+    "beans",
+    "avocado"
+  ],
+  "markets": [
+    "Wakulima Market Nairobi",
+    "National Cereals and Produce Board (NCPB)"
+  ],
+  "dataLaw": "Data Protection Act No. 24 of 2019 (Kenya)",
+  "ussdCode": "*334#",
+  "mobileMoney": [
+    "M-Pesa",
+    "Airtel Money"
+  ]
+}

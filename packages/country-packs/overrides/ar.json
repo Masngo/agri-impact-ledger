@@ -1,0 +1,30 @@
+{
+  "code": "AR",
+  "country": "Argentina",
+  "dialCode": "+54",
+  "currency": "ARS",
+  "unit": "hectare",
+  "defaultLanguage": "grn",
+  "languages": [
+    "grn",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

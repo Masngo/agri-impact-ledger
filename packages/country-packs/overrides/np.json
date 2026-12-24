@@ -1,0 +1,29 @@
+{
+  "code": "NP",
+  "country": "Nepal",
+  "dialCode": "+977",
+  "currency": "NPR",
+  "unit": "hectare",
+  "defaultLanguage": "nep",
+  "languages": [
+    "nep"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

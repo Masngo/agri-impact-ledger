@@ -1,0 +1,31 @@
+{
+  "code": "EH",
+  "country": "Western Sahara",
+  "dialCode": "+2",
+  "currency": "DZD",
+  "unit": "hectare",
+  "defaultLanguage": "ber",
+  "languages": [
+    "ber",
+    "mey",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

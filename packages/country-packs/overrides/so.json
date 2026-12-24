@@ -1,0 +1,30 @@
+{
+  "code": "SO",
+  "country": "Somalia",
+  "dialCode": "+252",
+  "currency": "SOS",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "som"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "ZM",
+  "country": "Zambia",
+  "dialCode": "+260",
+  "currency": "ZMW",
+  "defaultLanguage": "en",
+  "languages": [
+    "en",
+    "bem",
+    "ny"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "groundnuts",
+    "cassava",
+    "sunflower"
+  ],
+  "markets": [
+    "Soweto Market Lusaka",
+    "Food Reserve Agency (FRA)"
+  ],
+  "dataLaw": "Data Protection Act No. 3 of 2021 (Zambia)",
+  "ussdCode": "*414#",
+  "mobileMoney": [
+    "MTN MoMo",
+    "Airtel Money",
+    "Zamtel Kwacha"
+  ]
+}

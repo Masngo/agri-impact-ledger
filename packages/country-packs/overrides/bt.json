@@ -1,0 +1,29 @@
+{
+  "code": "BT",
+  "country": "Bhutan",
+  "dialCode": "+975",
+  "currency": "BTN",
+  "unit": "hectare",
+  "defaultLanguage": "dzo",
+  "languages": [
+    "dzo"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

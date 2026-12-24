@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFI Global v2.0 — Agriculture For Impact</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-2: #eef6f0;
+      --ink: #0f2419;
+      --muted: #4b6355;
+      --border: #d3e3d8;
+      --emerald: #0f766e;
+      --emerald-2: #15803d;
+      --amber: #d97706;
+      --sky: #0284c7;
+      --rose: #dc2626;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 36, 25, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #dcfce7 0%, var(--bg) 45%, #e0f2fe 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 56px; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0369a1 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .hero p { margin: 6px 0 0; color: #d1fae5; font-size: 0.95rem; }
+    .hero-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .pill-btn.offline { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .clock { font-variant-numeric: tabular-nums; font-size: 0.9rem; opacity: 0.92; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--emerald-2);
+    }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi.sky { border-top-color: var(--sky); }
+    .kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 1.55rem; font-weight: 800; margin-top: 6px; }
+    .kpi .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tiers { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tier-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tier-btn.active { background: var(--emerald-2); color: #fff; border-color: var(--emerald-2); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #bfd3c6;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input { flex: 1; min-width: 180px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge.verified { background: #dbeafe; color: #1d4ed8; }
+    .badge.baseline { background: #f1f5f9; color: #475569; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .meta-box { background: var(--surface-2); padding: 10px 12px; border-radius: 12px; }
+    .meta-box strong { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+
+    .action-btn {
+      background: var(--emerald-2);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-btn.secondary { background: #0f2419; }
+    .action-btn.sky { background: var(--sky); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 600; }
+    .progress-wrap { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #f59e0b, #15803d); transition: width 0.35s ease; }
+
+    .chain-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .block {
+      border: 1px solid var(--border);
+      background: #f9fcfa;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+    }
+    .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: #0369a1; word-break: break-all; }
+    .copy-btn {
+      margin-top: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    svg { width: 100%; height: 210px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>AFI Global v2.0 — Agriculture For Impact</h1>
+        <p>Tiered Rollout (ZW → SADC → Africa → Global) • NASA POWER Telemetry • SHA-256 Harvest Ledger</p>
+      </div>
+      <div class="hero-controls">
+        <span id="clock" class="clock"></span>
+        <button id="netBtn" class="pill-btn" type="button">Online Mode</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="label">ISO-3166 Coverage</div>
+        <div class="val">250 Packs</div>
+        <div class="sub">15 SADC • ZW pinned first</div>
+      </div>
+      <div class="kpi amber">
+        <div class="label" id="plotLabel">Mbare Plot A Telemetry</div>
+        <div class="val" id="riskStatus">Drought Watch</div>
+        <div class="sub" id="riskDetail">8.75 mm rain • 25.24°C • NDVI 0.38</div>
+      </div>
+      <div class="kpi sky">
+        <div class="label">Credit Score</div>
+        <div class="val" id="scoreVal">525 / 1000</div>
+        <div class="sub" id="gradeVal">Grade C • 1 block • 1,800 kg</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>
+          <span>Country Pack Explorer</span>
+          <span id="packBadge" class="badge verified">Verified Local Pack</span>
+        </h2>
+        <div class="tiers" id="tierPills"></div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search country, ISO code, or currency..." />
+          <select id="countrySelect"></select>
+        </div>
+        <div id="countryDetails"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>14-Day Rainfall & Temp</span>
+          <button id="toggleWeatherBtn" class="action-btn sky" type="button">Simulate Optimal Rain</button>
+        </h2>
+        <svg id="chart" viewBox="0 0 560 210" role="img" aria-label="14-day rainfall chart"></svg>
+        <div class="meta-grid" style="margin-top:8px;">
+          <div class="meta-box"><strong>Plot Coordinates</strong><span id="coords">-17.8594, 31.0445</span></div>
+          <div class="meta-box"><strong>Data Source</strong><span>NASA POWER (14d window)</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <form id="harvestForm" class="card">
+        <h2>Log Verified Harvest (Web Crypto SHA-256)</h2>
+        <div class="form-grid">
+          <label>Crop <input id="cropInput" value="maize" required /></label>
+          <label>Area (<span id="unitLabel">hectare</span>) <input id="areaInput" type="number" step="0.1" value="1.5" required /></label>
+          <label>Harvest (kg) <input id="harvestInput" type="number" value="1800" required /></label>
+          <label>Fertilizer (kg) <input id="fertInput" type="number" value="50" required /></label>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="action-btn secondary" type="submit">Append Chained Block</button>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">
+            <span>Credit Score Progress</span>
+            <span id="scorePct">53%</span>
+          </div>
+          <div class="progress-wrap"><div id="scoreBar" class="progress-bar" style="width:53%;"></div></div>
+        </div>
+      </form>
+
+      <section class="card">
+        <h2>Immutable Ledger Chain</h2>
+        <div id="chainList" class="chain-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const PACKS = [
+      { code: "ZW", country: "Zimbabwe", tier: "home", verified: true, currency: "USD", unit: "hectare", crops: ["maize", "tobacco", "soybeans"], markets: ["Mbare Musika", "GMB"], dataLaw: "Cyber & Data Protection Act [12:07]" },
+      { code: "ZM", country: "Zambia", tier: "sadc", verified: true, currency: "ZMW", unit: "hectare", crops: ["maize", "soybeans", "cassava"], markets: ["Soweto Market", "FRA"], dataLaw: "Data Protection Act No. 3 of 2021" },
+      { code: "MW", country: "Malawi", tier: "sadc", verified: true, currency: "MWK", unit: "hectare", crops: ["maize", "groundnuts", "soybeans"], markets: ["Limbe Market", "ADMARC"], dataLaw: "Data Protection Act 2024" },
+      { code: "ZA", country: "South Africa", tier: "sadc", verified: true, currency: "ZAR", unit: "hectare", crops: ["maize", "soybeans", "wheat"], markets: ["Joburg Market", "SAFEX"], dataLaw: "POPIA (Act 4 of 2013)" },
+      { code: "MZ", country: "Mozambique", tier: "sadc", verified: true, currency: "MZN", unit: "hectare", crops: ["maize", "cassava", "rice"], markets: ["Zimpeto", "BMM"], dataLaw: "Lei n. 3/2017" },
+      { code: "TZ", country: "Tanzania", tier: "sadc", verified: false, currency: "TZS", unit: "hectare", crops: ["maize", "rice", "cashew"], markets: ["Kariakoo", "NFRA"], dataLaw: "Personal Data Protection Act 2022" },
+      { code: "BW", country: "Botswana", tier: "sadc", verified: false, currency: "BWP", unit: "hectare", crops: ["sorghum", "millet", "cowpeas"], markets: ["BAMB"], dataLaw: "Data Protection Act 2018" },
+      { code: "KE", country: "Kenya", tier: "africa", verified: true, currency: "KES", unit: "acre", crops: ["maize", "tea", "coffee"], markets: ["Wakulima", "NCPB"], dataLaw: "Data Protection Act 2019" },
+      { code: "NG", country: "Nigeria", tier: "africa", verified: false, currency: "NGN", unit: "hectare", crops: ["cassava", "maize", "rice"], markets: ["Mile 12", "AFEX"], dataLaw: "Nigeria Data Protection Act 2023" },
+      { code: "GH", country: "Ghana", tier: "africa", verified: false, currency: "GHS", unit: "hectare", crops: ["cocoa", "cassava", "maize"], markets: ["GCX"], dataLaw: "Data Protection Act 2012" },
+      { code: "IN", country: "India", tier: "global", verified: true, currency: "INR", unit: "acre", crops: ["wheat", "rice", "pulses"], markets: ["e-NAM", "APMC"], dataLaw: "DPDP Act 2023" },
+      { code: "BR", country: "Brazil", tier: "global", verified: false, currency: "BRL", unit: "hectare", crops: ["soybeans", "maize", "coffee"], markets: ["CEASA", "B3"], dataLaw: "LGPD" },
+      { code: "US", country: "United States", tier: "global", verified: false, currency: "USD", unit: "acre", crops: ["corn", "soybeans", "wheat"], markets: ["CME Group", "USDA"], dataLaw: "State Privacy Baseline" }
+    ];
+
+    const TIERS = [
+      { id: "all", label: "All" },
+      { id: "home", label: "ZW (Home)" },
+      { id: "sadc", label: "SADC" },
+      { id: "africa", label: "Africa" },
+      { id: "global", label: "Global" }
+    ];
+
+    let activeTier = "all";
+    let activeCode = "ZW";
+    let online = true;
+    let optimalRain = false;
+    let chain = [
+      { idx: 1, crop: "maize", area: 1.5, harvest: 1800, prevHash: "0".repeat(64), blockHash: "ba3c04bc1aa92b9ec45a9a2ec4b6893432a7fcaacb6ce37011e13df0162017ec" }
+    ];
+
+    const tierPills = document.getElementById("tierPills");
+    const searchInput = document.getElementById("searchInput");
+    const countrySelect = document.getElementById("countrySelect");
+    const countryDetails = document.getElementById("countryDetails");
+    const packBadge = document.getElementById("packBadge");
+    const unitLabel = document.getElementById("unitLabel");
+
+    function renderTiers() {
+      tierPills.innerHTML = TIERS.map(t =>
+        `<button class="tier-btn ${t.id === activeTier ? "active" : ""}" data-tier="${t.id}" type="button">${t.label}</button>`
+      ).join("");
+      tierPills.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { activeTier = btn.dataset.tier; renderTiers(); renderCountries(); };
+      });
+    }
+
+    function renderCountries() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PACKS.filter(p =>
+        (activeTier === "all" || p.tier === activeTier) &&
+        (!q || p.country.toLowerCase().includes(q) || p.code.toLowerCase().includes(q) || p.currency.toLowerCase().includes(q))
+      );
+      if (!filtered.some(p => p.code === activeCode) && filtered.length) activeCode = filtered[0].code;
+      countrySelect.innerHTML = filtered.map(p =>
+        `<option value="${p.code}" ${p.code === activeCode ? "selected" : ""}>${p.country} (${p.code}) — ${p.tier.toUpperCase()}</option>`
+      ).join("");
+      renderCountryCard();
+    }
+
+    function renderCountryCard() {
+      const pack = PACKS.find(p => p.code === activeCode) || PACKS[0];
+      packBadge.textContent = pack.verified ? "Verified Local Pack" : "Global Baseline";
+      packBadge.className = `badge ${pack.verified ? "verified" : "baseline"}`;
+      unitLabel.textContent = pack.unit;
+      countryDetails.innerHTML = `
+        <div class="meta-grid">
+          <div class="meta-box"><strong>Currency</strong>${pack.currency}</div>
+          <div class="meta-box"><strong>Area Unit</strong>${pack.unit}</div>
+          <div class="meta-box"><strong>Markets</strong>${pack.markets.join(", ")}</div>
+          <div class="meta-box"><strong>Data Law</strong>${pack.dataLaw}</div>
+        </div>
+      `;
+    }
+
+    function renderChart() {
+      const bars = optimalRain
+        ? [4, 7, 12, 3, 2, 9, 15, 6, 4, 8, 11, 5, 3, 6]
+        : [1.2, 0.4, 0.8, 1.5, 0.2, 0.0, 1.1, 0.5, 0.9, 0.3, 0.6, 0.4, 0.2, 0.25];
+      const total = bars.reduce((a, b) => a + b, 0).toFixed(2);
+      const status = Number(total) >= 15 ? "Healthy" : "Drought Watch";
+      const ndvi = Number(total) >= 15 ? "0.64" : "0.38";
+      const temp = Number(total) >= 15 ? "22.60" : "25.24";
+
+      document.getElementById("riskStatus").textContent = status;
+      document.getElementById("riskDetail").textContent = `${total} mm rain • ${temp}°C • NDVI ${ndvi}`;
+
+      const maxVal = Math.max(...bars, 16);
+      const svg = document.getElementById("chart");
+      svg.innerHTML = bars.map((v, i) => {
+        const h = Math.max(6, (v / maxVal) * 155);
+        const x = 24 + i * 37;
+        const y = 180 - h;
+        const fill = Number(total) >= 15 ? "#0f766e" : "#d97706";
+        return `
+          <rect x="${x}" y="${y}" width="24" height="${h}" rx="5" fill="${fill}" />
+          <text x="${x + 12}" y="198" text-anchor="middle" font-size="10" fill="#4b6355">D${i + 1}</text>
+        `;
+      }).join("");
+    }
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function renderLedger() {
+      const totalYield = chain.reduce((s, b) => s + b.harvest, 0);
+      const score = Math.min(1000, 350 + chain.length * 85 + Math.min(300, Math.round(totalYield / 20)));
+      const grade = score >= 800 ? "A" : score >= 650 ? "B" : score >= 500 ? "C" : "D";
+      document.getElementById("scoreVal").textContent = `${score} / 1000`;
+      document.getElementById("gradeVal").textContent = `Grade ${grade} • ${chain.length} block${chain.length === 1 ? "" : "s"} • ${totalYield.toLocaleString()} kg`;
+      const pct = Math.round(score / 10);
+      document.getElementById("scoreBar").style.width = `${pct}%`;
+      document.getElementById("scorePct").textContent = `${pct}%`;
+
+      const list = document.getElementById("chainList");
+      list.innerHTML = [...chain].reverse().map(b => `
+        <div class="block">
+          <div><strong>Block #${b.idx}</strong> • ${b.crop} • ${b.area} ha • ${b.harvest} kg</div>
+          <div class="hash">SHA-256: ${b.blockHash}</div>
+          <button class="copy-btn" type="button" data-hash="${b.blockHash}">Copy Hash</button>
+        </div>
+      `).join("");
+      list.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.onclick = () => navigator.clipboard?.writeText(btn.dataset.hash);
+      });
+    }
+
+    document.getElementById("harvestForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const prevHash = chain[chain.length - 1].blockHash;
+      const crop = document.getElementById("cropInput").value.trim() || "maize";
+      const area = Number(document.getElementById("areaInput").value) || 1;
+      const harvest = Number(document.getElementById("harvestInput").value) || 0;
+      const fert = Number(document.getElementById("fertInput").value) || 0;
+      const payload = JSON.stringify({ idx: chain.length + 1, crop, area, harvest, fert, prevHash });
+      const blockHash = await sha256Hex(payload);
+      chain.push({ idx: chain.length + 1, crop, area, harvest, prevHash, blockHash });
+      renderLedger();
+    };
+
+    document.getElementById("toggleWeatherBtn").onclick = (e) => {
+      optimalRain = !optimalRain;
+      e.target.textContent = optimalRain ? "Simulate Drought Watch" : "Simulate Optimal Rain";
+      renderChart();
+    };
+
+    document.getElementById("netBtn").onclick = (e) => {
+      online = !online;
+      e.target.textContent = online ? "Online Mode" : "Offline Queue";
+      e.target.classList.toggle("offline", !online);
+    };
+
+    countrySelect.onchange = (e) => { activeCode = e.target.value; renderCountryCard(); };
+    searchInput.oninput = renderCountries;
+
+    setInterval(() => {
+      document.getElementById("clock").textContent = new Date().toLocaleTimeString([], { hour12: false }) + " CAT";
+    }, 1000);
+
+    renderTiers();
+    renderCountries();
+    renderChart();
+    renderLedger();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "code": "TR",
+  "country": "Türkiye",
+  "dialCode": "+90",
+  "currency": "TRY",
+  "unit": "hectare",
+  "defaultLanguage": "tur",
+  "languages": [
+    "tur"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

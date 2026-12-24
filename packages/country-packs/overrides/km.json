@@ -1,0 +1,31 @@
+{
+  "code": "KM",
+  "country": "Comoros",
+  "dialCode": "+269",
+  "currency": "KMF",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara",
+    "fra",
+    "zdj"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

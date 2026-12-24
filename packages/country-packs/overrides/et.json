@@ -1,0 +1,29 @@
+{
+  "code": "ET",
+  "country": "Ethiopia",
+  "dialCode": "+251",
+  "currency": "ETB",
+  "unit": "hectare",
+  "defaultLanguage": "amh",
+  "languages": [
+    "amh"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

@@ -1,0 +1,33 @@
+{
+  "code": "CD",
+  "country": "DR Congo",
+  "dialCode": "+243",
+  "currency": "CDF",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra",
+    "kon",
+    "lin",
+    "lua",
+    "swa"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

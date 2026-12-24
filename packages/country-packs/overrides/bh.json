@@ -1,0 +1,29 @@
+{
+  "code": "BH",
+  "country": "Bahrain",
+  "dialCode": "+973",
+  "currency": "BHD",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

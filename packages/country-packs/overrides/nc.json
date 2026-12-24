@@ -1,0 +1,29 @@
+{
+  "code": "NC",
+  "country": "New Caledonia",
+  "dialCode": "+687",
+  "currency": "XPF",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

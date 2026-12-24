@@ -1,0 +1,29 @@
+{
+  "code": "TN",
+  "country": "Tunisia",
+  "dialCode": "+216",
+  "currency": "TND",
+  "unit": "hectare",
+  "defaultLanguage": "ara",
+  "languages": [
+    "ara"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

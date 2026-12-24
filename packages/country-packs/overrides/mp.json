@@ -1,0 +1,31 @@
+{
+  "code": "MP",
+  "country": "Northern Mariana Islands",
+  "dialCode": "+1670",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "cal",
+  "languages": [
+    "cal",
+    "cha",
+    "eng"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

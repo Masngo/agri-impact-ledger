@@ -1,0 +1,29 @@
+{
+  "code": "AM",
+  "country": "Armenia",
+  "dialCode": "+374",
+  "currency": "AMD",
+  "unit": "hectare",
+  "defaultLanguage": "hye",
+  "languages": [
+    "hye"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

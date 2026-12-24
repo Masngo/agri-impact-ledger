@@ -1,0 +1,31 @@
+{
+  "code": "BZ",
+  "country": "Belize",
+  "dialCode": "+501",
+  "currency": "BZD",
+  "unit": "hectare",
+  "defaultLanguage": "bjz",
+  "languages": [
+    "bjz",
+    "eng",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

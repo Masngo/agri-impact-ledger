@@ -1,0 +1,31 @@
+{
+  "code": "VU",
+  "country": "Vanuatu",
+  "dialCode": "+678",
+  "currency": "VUV",
+  "unit": "hectare",
+  "defaultLanguage": "bis",
+  "languages": [
+    "bis",
+    "eng",
+    "fra"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

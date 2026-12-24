@@ -1,0 +1,17 @@
+{
+  "name": "afi-global",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "validate:packs": "node scripts/validate-packs.mjs",
+    "generate:overrides": "node scripts/generate-overrides.mjs",
+    "build:api": "npm run build --workspace=services/api",
+    "build:web": "npm run build --workspace=apps/web",
+    "smoke": "bash scripts/smoke-test.sh"
+  }
+}

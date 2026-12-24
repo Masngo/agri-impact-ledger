@@ -1,0 +1,30 @@
+{
+  "code": "MZ",
+  "country": "Mozambique",
+  "dialCode": "+258",
+  "currency": "MZN",
+  "defaultLanguage": "pt",
+  "languages": [
+    "pt",
+    "tsc",
+    "vmw"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "rice",
+    "sesame",
+    "cashew"
+  ],
+  "markets": [
+    "Mercado Grossista do Zimpeto",
+    "Bolsa de Mercadorias de Mocambique (BMM)"
+  ],
+  "dataLaw": "Lei de Proteccao de Dados Pessoais (Lei n. 3/2017)",
+  "ussdCode": "*898#",
+  "mobileMoney": [
+    "M-Pesa Mozambique",
+    "e-Mola",
+    "mKesh"
+  ]
+}

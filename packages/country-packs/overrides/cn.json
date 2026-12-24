@@ -1,0 +1,29 @@
+{
+  "code": "CN",
+  "country": "China",
+  "dialCode": "+86",
+  "currency": "CNY",
+  "unit": "hectare",
+  "defaultLanguage": "zho",
+  "languages": [
+    "zho"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

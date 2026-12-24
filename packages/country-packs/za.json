@@ -1,0 +1,31 @@
+{
+  "code": "ZA",
+  "country": "South Africa",
+  "dialCode": "+27",
+  "currency": "ZAR",
+  "defaultLanguage": "en",
+  "languages": [
+    "en",
+    "zu",
+    "xh",
+    "af"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "sunflower",
+    "wheat",
+    "citrus"
+  ],
+  "markets": [
+    "Johannesburg Fresh Produce Market (Joburg Market)",
+    "SAFEX / Grain SA"
+  ],
+  "dataLaw": "Protection of Personal Information Act (POPIA, Act 4 of 2013)",
+  "ussdCode": "*120*321#",
+  "mobileMoney": [
+    "Capitec Pay",
+    "FNB eWallet",
+    "Nedbank Send-iMali"
+  ]
+}

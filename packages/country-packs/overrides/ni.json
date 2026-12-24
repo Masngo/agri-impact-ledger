@@ -1,0 +1,29 @@
+{
+  "code": "NI",
+  "country": "Nicaragua",
+  "dialCode": "+505",
+  "currency": "NIO",
+  "unit": "hectare",
+  "defaultLanguage": "spa",
+  "languages": [
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

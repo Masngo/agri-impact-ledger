@@ -1,0 +1,29 @@
+{
+  "code": "SV",
+  "country": "El Salvador",
+  "dialCode": "+503",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "spa",
+  "languages": [
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

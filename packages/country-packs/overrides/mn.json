@@ -1,0 +1,29 @@
+{
+  "code": "MN",
+  "country": "Mongolia",
+  "dialCode": "+976",
+  "currency": "MNT",
+  "unit": "hectare",
+  "defaultLanguage": "mon",
+  "languages": [
+    "mon"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

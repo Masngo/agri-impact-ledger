@@ -1,0 +1,30 @@
+{
+  "code": "PY",
+  "country": "Paraguay",
+  "dialCode": "+595",
+  "currency": "PYG",
+  "unit": "hectare",
+  "defaultLanguage": "grn",
+  "languages": [
+    "grn",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,31 @@
+{
+  "code": "GQ",
+  "country": "Equatorial Guinea",
+  "dialCode": "+240",
+  "currency": "XAF",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra",
+    "por",
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

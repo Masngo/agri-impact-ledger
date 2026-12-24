@@ -1,0 +1,29 @@
+{
+  "code": "HU",
+  "country": "Hungary",
+  "dialCode": "+36",
+  "currency": "HUF",
+  "unit": "hectare",
+  "defaultLanguage": "hun",
+  "languages": [
+    "hun"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

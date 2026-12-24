@@ -1,0 +1,29 @@
+{
+  "code": "GL",
+  "country": "Greenland",
+  "dialCode": "+299",
+  "currency": "DKK",
+  "unit": "hectare",
+  "defaultLanguage": "kal",
+  "languages": [
+    "kal"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

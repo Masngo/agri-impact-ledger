@@ -1,0 +1,29 @@
+{
+  "code": "LI",
+  "country": "Liechtenstein",
+  "dialCode": "+423",
+  "currency": "CHF",
+  "unit": "hectare",
+  "defaultLanguage": "deu",
+  "languages": [
+    "deu"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

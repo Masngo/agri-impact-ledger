@@ -1,0 +1,30 @@
+{
+  "code": "CF",
+  "country": "Central African Republic",
+  "dialCode": "+236",
+  "currency": "XAF",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra",
+    "sag"
+  ],
+  "crops": [
+    "maize",
+    "cassava",
+    "millet",
+    "rice",
+    "cowpeas"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

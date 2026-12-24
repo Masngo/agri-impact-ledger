@@ -1,0 +1,31 @@
+{
+  "code": "IN",
+  "country": "India",
+  "dialCode": "+91",
+  "currency": "INR",
+  "defaultLanguage": "hi",
+  "languages": [
+    "hi",
+    "en",
+    "mr",
+    "te"
+  ],
+  "crops": [
+    "wheat",
+    "rice",
+    "soybeans",
+    "cotton",
+    "pulses"
+  ],
+  "markets": [
+    "e-NAM Mandi",
+    "APMC Wholesale"
+  ],
+  "dataLaw": "Digital Personal Data Protection Act 2023 (India)",
+  "ussdCode": "*99#",
+  "mobileMoney": [
+    "UPI",
+    "BHIM",
+    "Paytm"
+  ]
+}

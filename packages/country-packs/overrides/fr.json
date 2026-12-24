@@ -1,0 +1,29 @@
+{
+  "code": "FR",
+  "country": "France",
+  "dialCode": "+33",
+  "currency": "EUR",
+  "unit": "hectare",
+  "defaultLanguage": "fra",
+  "languages": [
+    "fra"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "rapeseed",
+    "potatoes",
+    "sugar beet"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "GDPR / National Data Protection Act",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

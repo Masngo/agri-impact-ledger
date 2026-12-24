@@ -1,0 +1,8 @@
+{
+  "name": "@afi/country-packs",
+  "version": "2.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "world-countries": "^5.0.0"
+  }
+}

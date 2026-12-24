@@ -1,0 +1,29 @@
+{
+  "code": "BD",
+  "country": "Bangladesh",
+  "dialCode": "+880",
+  "currency": "BDT",
+  "unit": "hectare",
+  "defaultLanguage": "ben",
+  "languages": [
+    "ben"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

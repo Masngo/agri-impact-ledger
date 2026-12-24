@@ -1,0 +1,31 @@
+{
+  "code": "GU",
+  "country": "Guam",
+  "dialCode": "+1671",
+  "currency": "USD",
+  "unit": "hectare",
+  "defaultLanguage": "cha",
+  "languages": [
+    "cha",
+    "eng",
+    "spa"
+  ],
+  "crops": [
+    "wheat",
+    "barley",
+    "canola",
+    "sheep/pasture",
+    "horticulture"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "ZW",
+  "country": "Zimbabwe",
+  "dialCode": "+263",
+  "currency": "USD",
+  "defaultLanguage": "en",
+  "languages": [
+    "en",
+    "sn",
+    "nd"
+  ],
+  "crops": [
+    "maize",
+    "tobacco",
+    "soybeans",
+    "groundnuts",
+    "wheat"
+  ],
+  "markets": [
+    "Mbare Musika",
+    "Grain Marketing Board (GMB)"
+  ],
+  "dataLaw": "Cyber and Data Protection Act [Chapter 12:07] (Zimbabwe)",
+  "ussdCode": "*151#",
+  "mobileMoney": [
+    "EcoCash",
+    "OneMoney",
+    "InnBucks"
+  ]
+}

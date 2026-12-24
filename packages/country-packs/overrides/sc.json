@@ -1,0 +1,31 @@
+{
+  "code": "SC",
+  "country": "Seychelles",
+  "dialCode": "+248",
+  "currency": "SCR",
+  "unit": "hectare",
+  "defaultLanguage": "crs",
+  "languages": [
+    "crs",
+    "eng",
+    "fra"
+  ],
+  "crops": [
+    "maize",
+    "sorghum",
+    "groundnuts",
+    "beans",
+    "cassava"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Mobile Money",
+    "Bank Transfer"
+  ],
+  "verified": false
+}

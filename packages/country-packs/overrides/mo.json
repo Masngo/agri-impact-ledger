@@ -1,0 +1,30 @@
+{
+  "code": "MO",
+  "country": "Macau",
+  "dialCode": "+853",
+  "currency": "MOP",
+  "unit": "hectare",
+  "defaultLanguage": "por",
+  "languages": [
+    "por",
+    "zho"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

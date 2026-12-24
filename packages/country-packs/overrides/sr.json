@@ -1,0 +1,29 @@
+{
+  "code": "SR",
+  "country": "Suriname",
+  "dialCode": "+597",
+  "currency": "SRD",
+  "unit": "hectare",
+  "defaultLanguage": "nld",
+  "languages": [
+    "nld"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "code": "GT",
+  "country": "Guatemala",
+  "dialCode": "+502",
+  "currency": "GTQ",
+  "unit": "hectare",
+  "defaultLanguage": "spa",
+  "languages": [
+    "spa"
+  ],
+  "crops": [
+    "maize",
+    "soybeans",
+    "wheat",
+    "beans",
+    "coffee"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}

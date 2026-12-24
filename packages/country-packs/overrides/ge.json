@@ -1,0 +1,29 @@
+{
+  "code": "GE",
+  "country": "Georgia",
+  "dialCode": "+995",
+  "currency": "GEL",
+  "unit": "hectare",
+  "defaultLanguage": "kat",
+  "languages": [
+    "kat"
+  ],
+  "crops": [
+    "rice",
+    "wheat",
+    "maize",
+    "soybeans",
+    "vegetables"
+  ],
+  "markets": [
+    "Local Wholesale Market",
+    "National Agricultural Board"
+  ],
+  "dataLaw": "National Data Protection Baseline",
+  "ussdCode": "",
+  "mobileMoney": [
+    "Bank Transfer",
+    "Card"
+  ],
+  "verified": false
+}
