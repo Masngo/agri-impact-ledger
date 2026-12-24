@@ -53,3 +53,12 @@ Released under the MIT License.
 [![Docker](https://img.shields.io/badge/STACK-Docker%20Compose-2496ed?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![License](https://img.shields.io/badge/LICENSE-MIT-be123c?style=for-the-badge&logo=open-source-initiative&logoColor=white)](./LICENSE)
 [![Devpost](https://img.shields.io/badge/SHOWCASE-Devpost-003e54?style=for-the-badge&logo=devpost&logoColor=white)](https://devpost.com/dewhemasango)
+
+## Country Pack Rollout
+
+| Tier | Scope | Notes |
+| :--- | :--- | :--- |
+| **Home** | Zimbabwe (`ZW`) | Pinned first with local market and regulatory metadata |
+| **SADC** | Southern Africa | Regional wholesale markets and crop baselines |
+| **Africa** | Continental | Expanded national baselines across African markets |
+| **Global** | Worldwide | 194-nation ISO-3166 coverage for cross-border comparison |
