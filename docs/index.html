@@ -615,6 +615,7 @@
       if (request === latest) $("wx-out").textContent = "Search unavailable. Check your connection.";
     }
   }
+  window.addEventListener("country-place", function (e) { spot = e.detail; $("wx-q").value = spot.name; $("wx-name").textContent = ""; $("wx-out").textContent = "Loading..."; forecast(); });
   $("wx-go").addEventListener("click", search);
   $("wx-q").addEventListener("keydown", function (e) { if (e.key === "Enter") search(); });
   search();
@@ -654,6 +655,7 @@
       if (request !== latest) return;
       if (!g.results) { value.textContent = "No location found"; return; }
       const place = g.results[0];
+      if (!force) window.dispatchEvent(new CustomEvent("country-place", {detail: place}));
       const w = await getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
         "&longitude=" + place.longitude + "&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto");
       if (request !== latest) return;
