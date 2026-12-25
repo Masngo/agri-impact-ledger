@@ -562,6 +562,53 @@
     renderChart();
     renderLedger();
   </script>
+<details id="wx-card" open style="position:fixed;right:16px;bottom:16px;z-index:9999;width:260px;max-height:70vh;overflow:auto;background:#fff;color:#10261b;border-radius:14px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:14px system-ui,sans-serif">
+<summary><strong>Weather forecast</strong></summary>
+<select id="wx-place" style="width:100%;margin:8px 0;padding:4px">
+<option value="-17.83,31.05">Harare</option>
+<option value="-20.15,28.58">Bulawayo</option>
+<option value="-18.97,32.67">Mutare</option>
+<option value="-19.45,29.82">Gweru</option>
+<option value="-20.07,30.83">Masvingo</option>
+</select>
+<div id="wx-out">Loading...</div>
+<small>Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
+</details>
+<script>
+(function () {
+  const place = document.getElementById("wx-place");
+  const out = document.getElementById("wx-out");
+  let latest = 0;
+  async function load() {
+    const request = ++latest;
+    const [lat, lon] = place.value.split(",");
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&current=temperature_2m,precipitation,wind_speed_10m" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
+      "&timezone=Africa%2FHarare&forecast_days=5";
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      const w = await res.json();
+      if (request !== latest) return;
+      const c = w.current, d = w.daily;
+      let html = "<p><b>Now:</b> " + c.temperature_2m + "&deg;C, rain " + c.precipitation +
+        " mm, wind " + c.wind_speed_10m + " km/h<br><small>as of " + c.time.replace("T", " ") + "</small></p>";
+      d.time.forEach(function (day, i) {
+        html += "<div>" + day.slice(5) + ": " + Math.round(d.temperature_2m_min[i]) + "&ndash;" +
+          Math.round(d.temperature_2m_max[i]) + "&deg;C, " + d.precipitation_sum[i] + " mm (" +
+          d.precipitation_probability_max[i] + "%)</div>";
+      });
+      out.innerHTML = html;
+    } catch (e) {
+      if (request === latest) out.textContent = "Forecast unavailable. Check your connection.";
+    }
+  }
+  place.addEventListener("change", function () { out.textContent = "Loading..."; load(); });
+  load();
+  setInterval(load, 15 * 60 * 1000);
+})();
+</script>
 </body>
 </html>
 
