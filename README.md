@@ -29,19 +29,23 @@ agri-impact-ledger/
 ├── afi_global_dashboard_v3.html     # Standalone interactive dashboard
 ├── LICENSE                          # MIT License
 └── README.md
+```
 
-Quick Start
-1. Open the Standalone Dashboard
+## Quick Start
+
+Open the standalone dashboard:
+
+```bash
 start afi_global_dashboard_v3.html
-2. Run the Docker Stack
+```
+
+Or run the Docker stack:
+
+```bash
 docker compose up -d web && start http://localhost:3000
-Country Pack Rollout
-Tier	Scope	Notes
-Home	Zimbabwe (ZW)	Pinned first with local market & regulatory metadata
-SADC	Southern Africa	Regional wholesale markets and crop baselines
-Africa	Continental	Expanded national baselines across African markets
-Global	Worldwide	194-nation ISO-3166 coverage for cross-border comparison
-License
+```
+
+## License
 
 Released under the MIT License.
 
@@ -66,6 +70,8 @@ Released under the MIT License.
 | **Global** | Worldwide | 194-nation ISO-3166 coverage for cross-border comparison |
 
 ## Research Benchmark (Maize: ZW → SADC)
+
+> Research plan. Current measured results are under [Model performance](#model-performance).
 
 [![Benchmark](https://img.shields.io/badge/Benchmark-Maize%20ZW%20%E2%86%92%20SADC-2e7d32)](#research-benchmark-maize-zw--sadc)
 [![Validation](https://img.shields.io/badge/CV-Spatial--Temporal%20%2B%20Transfer-1565c0)](#experimental-protocol)
