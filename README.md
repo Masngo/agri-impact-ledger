@@ -7,6 +7,7 @@
 [![Demo: Vercel](https://img.shields.io/badge/Demo-Vercel-0288d1)](https://agri-impact-ledger.vercel.app/)
 [![Countries: 194 Packs](https://img.shields.io/badge/Countries-194%20Packs-00796b)](#country-pack-rollout)
 [![Telemetry: NASA POWER](https://img.shields.io/badge/Telemetry-NASA%20POWER-ef6c00)](https://power.larc.nasa.gov/)
+[![Data: HarvestStat Africa](https://img.shields.io/badge/Data-HarvestStat%20Africa%20v1.0-2e7d32)](https://data.humdata.org/dataset/7fa9576d-3ccb-4a99-91e8-7c5650d86539/resource/acaf06d1-0d22-44ef-8c24-9aa5af560e16/download/hvstat_africa_data_v1.0.csv)
 
 **Agri Impact Ledger** is an international agricultural intelligence platform and monorepo built around **Agriculture For Impact (AFI)**. It pairs a tiered ISO-3166 rollout (`ZW` -> `SADC` -> `Africa` -> `Global`) with NASA POWER weather/NDVI risk modeling, a chained SHA-256 harvest ledger for agricultural credit scoring, and an interactive dashboard.
 
