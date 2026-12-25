@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Masngo/agri-impact-ledger/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2e7d32)](https://github.com/Masngo/agri-impact-ledger/blob/main/LICENSE)
-[![Demo: GitHub Pages](https://img.shields.io/badge/Demo-GitHub%20Pages-0288d1)](https://masngo.github.io/agri-impact-ledger/)
+[![Demo: Vercel](https://img.shields.io/badge/Demo-Vercel-0288d1)](https://agri-impact-ledger.vercel.app/)
 [![Countries: 194 Packs](https://img.shields.io/badge/Countries-194%20Packs-00796b)](#country-pack-rollout)
 [![Telemetry: NASA POWER](https://img.shields.io/badge/Telemetry-NASA%20POWER-ef6c00)](https://power.larc.nasa.gov/)
 
@@ -51,7 +51,7 @@ Released under the MIT License.
 
 ## Badges & External Links
 
-[![Live Dashboard](https://img.shields.io/badge/LIVE%20DEMO-GitHub%20Pages-0284c7?style=for-the-badge&logo=githubpages&logoColor=white)](https://Masngo.github.io/agri-impact-ledger/)
+[![Live Dashboard](https://img.shields.io/badge/LIVE%20DEMO-Vercel-0284c7?style=for-the-badge&logo=vercel&logoColor=white)](https://agri-impact-ledger.vercel.app/)
 [![CI Pipeline](https://img.shields.io/badge/CI-GitHub%20Actions-16a34a?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Masngo/agri-impact-ledger/actions)
 [![NASA POWER](https://img.shields.io/badge/TELEMETRY-NASA%20POWER-d97706?style=for-the-badge&logo=nasa&logoColor=white)](https://power.larc.nasa.gov/)
 [![Web Crypto](https://img.shields.io/badge/LEDGER-SHA--256%20Crypto-7c3aed?style=for-the-badge&logo=letsencrypt&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest)
