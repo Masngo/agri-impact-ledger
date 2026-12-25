@@ -296,7 +296,7 @@
   </style>
 </head>
 <body>
-<div id="demo-notice" style="background:#fff3cd;color:#3d2e00;padding:12px;text-align:center"><strong>Demo only.</strong> The maize model does not yet clearly beat a simple average. Do not use for farming or credit decisions.</div>
+<div id="demo-notice" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff3cd;color:#3d2e00;padding:12px;text-align:center"><strong>Demo only.</strong> The maize model does not yet clearly beat a simple average. Do not use for farming or credit decisions.</div>
   <aside class="sidebar">
     <div class="sidebar-head">
       <h2>
@@ -333,7 +333,7 @@
         <div class="sub" id="riskDetail">8.75 mm rain &bull; 25.24&deg;C &bull; NDVI 0.38</div>
       </div>
       <div class="kpi sky">
-        <div class="label">Credit Score</div>
+        <div class="label">Sample Credit Score</div>
         <div class="val" id="scoreVal">525 / 1000</div>
         <div class="sub" id="gradeVal">Grade C &bull; 1 block &bull; 1,800 kg</div>
       </div>
@@ -343,7 +343,7 @@
       <section class="card">
         <h2>
           <span id="packHeading">Zimbabwe Country Pack</span>
-          <span id="packBadge" class="badge verified">Verified Local Pack</span>
+          <span id="packBadge" class="badge verified">Sample Local Pack</span>
         </h2>
         <div id="countryDetails"></div>
       </section>
@@ -371,7 +371,7 @@
         </div>
         <div style="margin-top:14px;">
           <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
-            <span>Credit Score Progress</span>
+            <span>Sample Credit Score Progress</span>
             <span id="scorePct">53%</span>
           </div>
           <div class="progress-wrap"><div id="scoreBar" class="progress-bar" style="width:53%;"></div></div>
@@ -456,7 +456,7 @@
       document.getElementById("activeCountryName").textContent = `${pack.country} (${pack.code})`;
       document.getElementById("activeTierSub").textContent = `Tier: ${pack.tier.toUpperCase()} • ${pack.currency} • ${pack.unit}`;
       packHeading.textContent = `${pack.country} Country Pack`;
-      packBadge.textContent = pack.verified ? "Verified Local Pack" : "Global Baseline";
+      packBadge.textContent = pack.verified ? "Sample Local Pack" : "Global Baseline";
       packBadge.className = `badge ${pack.verified ? "verified" : "baseline"}`;
       unitLabel.textContent = pack.unit;
       document.getElementById("cropInput").value = pack.crops[0] || "maize";
