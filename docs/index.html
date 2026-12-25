@@ -672,6 +672,103 @@
   setInterval(function () { update(true); }, 15 * 60 * 1000);
 })();
 </script>
+<script id="crop-info">
+(function () {
+  const INFO = {
+    "maize": "Warm-season cereal. Needs steady moisture, especially at tasselling and silking. Prefers fertile, well-drained soil.",
+    "wheat": "Cool-season cereal. Grows best in mild weather with dry conditions at harvest.",
+    "rice": "Warm-season cereal. Often grown in flooded paddies and needs plenty of water.",
+    "sorghum": "Warm-season cereal that tolerates drought and heat better than maize.",
+    "millet": "Hardy cereal suited to hot, dry areas and poorer soils.",
+    "barley": "Cool-season cereal used for animal feed and malting. Fairly tolerant of salty soil.",
+    "oats": "Cool-season cereal used for food and fodder.",
+    "rye": "Very cold-hardy cereal that copes with poor soils.",
+    "teff": "Fine-grained cereal from Ethiopia, used to make injera.",
+    "quinoa": "Grain-like crop from the Andes. Tolerates drought and salty soil.",
+    "cassava": "Tropical root crop. Tolerates drought and poor soil. Must be processed properly to remove natural toxins.",
+    "potatoes": "Cool-season tuber. Needs loose, well-drained soil and crop rotation to limit disease.",
+    "sweet potatoes": "Warm-season root crop that does well in sandy, well-drained soil.",
+    "yams": "Tropical tuber that needs a long warm season and usually support for its vines.",
+    "taro": "Tropical root crop that likes wet, humid conditions.",
+    "soybeans": "Warm-season legume grown for oil and protein. Fixes nitrogen with suitable bacteria.",
+    "groundnuts": "Warm-season legume that forms pods underground. Prefers light, sandy soil.",
+    "beans": "Legume grown for protein. Dislikes waterlogging and frost.",
+    "cowpeas": "Drought-tolerant legume used for grain and leaves.",
+    "chickpeas": "Cool, dry season legume that dislikes waterlogging.",
+    "lentils": "Cool-season legume suited to well-drained soil.",
+    "sunflower": "Oilseed with deep roots and moderate drought tolerance.",
+    "rapeseed": "Cool-season oilseed, also called canola.",
+    "sesame": "Heat-loving, drought-tolerant oilseed.",
+    "cotton": "Fibre crop needing a long, warm, frost-free season. Watch for bollworms.",
+    "tobacco": "Warm-season leaf crop that needs curing. It is harmful to health, and handling wet leaves can cause nicotine poisoning.",
+    "sugarcane": "Tropical grass grown for sugar. Needs heat and much water.",
+    "sugar beet": "Cool-climate root crop grown for sugar.",
+    "coffee": "Tropical perennial that prefers mild temperatures, often at altitude. Takes a few years to bear.",
+    "tea": "Perennial shrub that likes humid conditions and acidic soil.",
+    "cocoa": "Humid tropical tree that grows well under shade.",
+    "bananas": "Tropical perennial needing warmth, steady water and shelter from wind.",
+    "plantain": "Cooking banana grown in humid tropical areas.",
+    "coconut": "Tropical palm common in coastal areas.",
+    "dates": "Palm fruit suited to hot, dry climates with irrigation or groundwater.",
+    "olives": "Long-lived tree suited to dry summers and mild, wet winters.",
+    "grapes": "Perennial vine that needs pruning and good drainage.",
+    "citrus": "Evergreen fruit trees that are sensitive to hard frost.",
+    "apples": "Temperate tree fruit that needs a cold period to flower well.",
+    "tomatoes": "Warm-season vegetable that needs even watering and often staking.",
+    "onions": "Bulb crop with shallow roots that needs regular, light watering.",
+    "vegetables": "A mixed group. Needs differ by crop, so check guidance for the one you plan to grow."
+  };
+  const ALIAS = {corn: "maize", peanuts: "groundnuts", soybean: "soybeans", soya: "soybeans", potato: "potatoes",
+    canola: "rapeseed", banana: "bananas", date: "dates", olive: "olives", sunflowers: "sunflower"};
+  function cropOf(el) {
+    if (!el || el.children.length || !/^(SPAN|DIV|BUTTON|LI)$/.test(el.tagName)) return null;
+    let box = el.parentElement;
+    for (let i = 0; i < 3 && box && box !== document.body; i++, box = box.parentElement) {
+      if (box.textContent.includes("Country Pack")) {
+        const name = el.textContent.trim().toLowerCase();
+        const key = ALIAS[name] || name;
+        const tag = /^[a-z][a-z -]{1,24}$/;
+        return tag.test(el.textContent.trim()) ? {name: name, text: INFO[key]} : null;
+      }
+    }
+    return null;
+  }
+  const panel = document.createElement("div");
+  panel.hidden = true;
+  panel.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10000;width:min(360px,90vw);background:#fff;color:#10261b;border-radius:14px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.45);font:15px system-ui,sans-serif";
+  const title = document.createElement("h3"), body = document.createElement("p"),
+    note = document.createElement("small"), close = document.createElement("button");
+  note.textContent = "General information only. Ask a local extension officer before planting.";
+  close.textContent = "Close";
+  close.style.cssText = "display:block;margin-top:10px";
+  close.onclick = function () { panel.hidden = true; };
+  panel.append(title, body, note, close);
+  document.body.appendChild(panel);
+  function show(el) {
+    const crop = cropOf(el);
+    if (!crop) return;
+    title.textContent = crop.name.charAt(0).toUpperCase() + crop.name.slice(1);
+    body.textContent = crop.text || "No guide for this crop yet.";
+    panel.hidden = false;
+  }
+  function decorate() {
+    document.querySelectorAll("span,li").forEach(function (el) {
+      if (!el.hasAttribute("role") && cropOf(el)) {
+        el.setAttribute("role", "button");
+        el.tabIndex = 0;
+        el.style.cursor = "pointer";
+      }
+    });
+  }
+  document.addEventListener("click", function (e) { show(e.target); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") panel.hidden = true;
+    if (e.key === "Enter") show(e.target);
+  });
+  new MutationObserver(decorate).observe(document.body, {childList: true, subtree: true});
+  decorate();
+})();
+</script>
 </body>
 </html>
 
