@@ -563,50 +563,62 @@
     renderLedger();
   </script>
 <details id="wx-card" open style="position:fixed;right:16px;bottom:16px;z-index:9999;width:260px;max-height:70vh;overflow:auto;background:#fff;color:#10261b;border-radius:14px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:14px system-ui,sans-serif">
-<summary><strong>Weather forecast</strong></summary>
-<select id="wx-place" style="width:100%;margin:8px 0;padding:4px">
-<option value="-17.83,31.05">Harare</option>
-<option value="-20.15,28.58">Bulawayo</option>
-<option value="-18.97,32.67">Mutare</option>
-<option value="-19.45,29.82">Gweru</option>
-<option value="-20.07,30.83">Masvingo</option>
-</select>
-<div id="wx-out">Loading...</div>
+<summary><strong>Global weather forecast</strong></summary>
+<input id="wx-q" value="Harare" placeholder="Type a town or city" aria-label="Town or city" style="width:170px;margin:8px 0;padding:4px">
+<button id="wx-go" type="button">Search</button>
+<div><b id="wx-name"></b></div>
+<div id="wx-out" style="white-space:pre-line">Loading...</div>
 <small>Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
 </details>
 <script>
 (function () {
-  const place = document.getElementById("wx-place");
-  const out = document.getElementById("wx-out");
-  let latest = 0;
-  async function load() {
+  const $ = function (id) { return document.getElementById(id); };
+  let spot = null, latest = 0;
+  async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }
+  async function forecast() {
     const request = ++latest;
-    const [lat, lon] = place.value.split(",");
-    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
-      "&current=temperature_2m,precipitation,wind_speed_10m" +
-      "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max" +
-      "&timezone=Africa%2FHarare&forecast_days=5";
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(res.status);
-      const w = await res.json();
+      const w = await getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + spot.latitude +
+        "&longitude=" + spot.longitude + "&current=temperature_2m,precipitation,wind_speed_10m" +
+        "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=5");
       if (request !== latest) return;
       const c = w.current, d = w.daily;
-      let html = "<p><b>Now:</b> " + c.temperature_2m + "&deg;C, rain " + c.precipitation +
-        " mm, wind " + c.wind_speed_10m + " km/h<br><small>as of " + c.time.replace("T", " ") + "</small></p>";
+      const lines = ["Now: " + c.temperature_2m + "\u00B0C, rain " + c.precipitation + " mm, wind " +
+        c.wind_speed_10m + " km/h", "Local time " + c.time.replace("T", " "), ""];
       d.time.forEach(function (day, i) {
-        html += "<div>" + day.slice(5) + ": " + Math.round(d.temperature_2m_min[i]) + "&ndash;" +
-          Math.round(d.temperature_2m_max[i]) + "&deg;C, " + d.precipitation_sum[i] + " mm (" +
-          d.precipitation_probability_max[i] + "%)</div>";
+        lines.push(day.slice(5) + ": " + Math.round(d.temperature_2m_min[i]) + " to " +
+          Math.round(d.temperature_2m_max[i]) + "\u00B0C, " + d.precipitation_sum[i] + " mm");
       });
-      out.innerHTML = html;
+      $("wx-name").textContent = spot.name + ", " + (spot.country || "");
+      $("wx-out").textContent = lines.join("\n");
     } catch (e) {
-      if (request === latest) out.textContent = "Forecast unavailable. Check your connection.";
+      if (request === latest) $("wx-out").textContent = "Forecast unavailable. Check your connection.";
     }
   }
-  place.addEventListener("change", function () { out.textContent = "Loading..."; load(); });
-  load();
-  setInterval(load, 15 * 60 * 1000);
+  async function search() {
+    const q = $("wx-q").value.trim();
+    if (!q) return;
+    const request = ++latest;
+    $("wx-name").textContent = "";
+    $("wx-out").textContent = "Searching...";
+    try {
+      const g = await getJSON("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + encodeURIComponent(q));
+      if (request !== latest) return;
+      if (!g.results) { spot = null; $("wx-out").textContent = "Place not found."; return; }
+      spot = g.results[0];
+      forecast();
+    } catch (e) {
+      if (request === latest) $("wx-out").textContent = "Search unavailable. Check your connection.";
+    }
+  }
+  $("wx-go").addEventListener("click", search);
+  $("wx-q").addEventListener("keydown", function (e) { if (e.key === "Enter") search(); });
+  search();
+  setInterval(function () { if (spot) forecast(); }, 15 * 60 * 1000);
 })();
 </script>
 </body>
