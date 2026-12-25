@@ -296,7 +296,6 @@
   </style>
 </head>
 <body>
-<div id="demo-notice" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff3cd;color:#3d2e00;padding:12px;text-align:center"><strong>Demo only.</strong> Data is unverified and model accuracy has not been evaluated. Do not use for farming or credit decisions.</div>
   <aside class="sidebar">
     <div class="sidebar-head">
       <h2>
@@ -620,6 +619,55 @@
   $("wx-q").addEventListener("keydown", function (e) { if (e.key === "Enter") search(); });
   search();
   setInterval(function () { if (spot) forecast(); }, 15 * 60 * 1000);
+})();
+</script>
+<script id="country-wx">
+(function () {
+  const capitals = {ZW:"Harare",ZM:"Lusaka",MW:"Lilongwe",ZA:"Pretoria",MZ:"Maputo",TZ:"Dodoma",BW:"Gaborone",
+    NA:"Windhoek",AO:"Luanda",LS:"Maseru",SZ:"Mbabane",MG:"Antananarivo",MU:"Port Louis",KM:"Moroni",CD:"Kinshasa",SC:"Victoria"};
+  const old = document.getElementById("riskStatus").parentElement;
+  const card = old.cloneNode(false);
+  card.removeAttribute("id");
+  card.innerHTML = '<div class="label">Country weather</div><div class="val"></div><div></div>';
+  old.after(card);
+  old.style.display = "none";
+  const label = card.children[0], value = card.children[1], detail = card.children[2];
+  const territory = Array.from(document.querySelectorAll(".label"))
+    .find(function (el) { return /active territory/i.test(el.textContent); }).parentElement;
+  let shown = "", latest = 0;
+  async function getJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }
+  async function update(force) {
+    const match = territory.textContent.match(/active territory\s*(.+?)\s*\(([A-Z]{2})\)/i);
+    if (!match || (!force && match[2] === shown)) return;
+    shown = match[2];
+    const request = ++latest, country = match[1].trim();
+    label.textContent = country + " weather";
+    value.textContent = "Loading...";
+    detail.textContent = "";
+    try {
+      const g = await getJSON("https://geocoding-api.open-meteo.com/v1/search?count=1&countryCode=" + shown +
+        "&name=" + encodeURIComponent(capitals[shown] || country));
+      if (request !== latest) return;
+      if (!g.results) { value.textContent = "No location found"; return; }
+      const place = g.results[0];
+      const w = await getJSON("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
+        "&longitude=" + place.longitude + "&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto");
+      if (request !== latest) return;
+      label.textContent = place.name + " weather";
+      value.textContent = w.current.temperature_2m + "\u00B0C";
+      detail.textContent = "Rain " + w.current.precipitation + " mm, wind " + w.current.wind_speed_10m + " km/h";
+    } catch (e) {
+      if (request === latest) value.textContent = "Unavailable";
+    }
+  }
+  new MutationObserver(function () { update(false); })
+    .observe(territory, {childList: true, subtree: true, characterData: true});
+  update(false);
+  setInterval(function () { update(true); }, 15 * 60 * 1000);
 })();
 </script>
 </body>
