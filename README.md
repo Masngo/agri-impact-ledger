@@ -86,11 +86,12 @@ Released under the MIT License.
 * **Dataset & Ledger Lineage:** Every run records `dataset_sha256` and `source_type` (`official_crop_cut`, `extension_verified`, `statistical_baseline`, `self_reported`) in `services/ndvi/eval/metrics.json` so unverified entries stay separated from training labels.
 
 ### Key Pipeline Artifacts
-* `services/ndvi/datasets/maize_zw_sadc_schema.json` — Record schema and provenance rules
-* `services/ndvi/pipelines/fetch_nasa_power.py` — Daily NASA POWER ingestion + SHA-256 manifest
-* `services/ndvi/pipelines/build_features.py` — Seasonal rainfall, GDD, dry-spell, and NDVI anomaly builder
-* `services/ndvi/pipelines/train_baseline.py` — Spatial-temporal CV + LightGBM benchmark runner
-* `scripts/verify_maize_pipeline.py` — CI smoke test executed by `.github/workflows/ci.yml`
+* `scripts/prepare_zw_maize.py`: prepares provincial maize data and baseline scores
+* `scripts/train_zw_maize.py`: fetches NASA POWER rainfall and tests the rainfall model
+* `scripts/build_metrics_badge.py`: builds the README badge from the results
+* `scripts/verify_maize_pipeline.py`: CI smoke test
+
+Not yet built: the record schema and the NDVI, feature and LightGBM pipelines in the research plan.
 
 ## Model performance
 
